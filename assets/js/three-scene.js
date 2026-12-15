@@ -149,7 +149,7 @@ if (container) {
   sunSprite.position.set(isMobile ? 1.55 : 3.35, isMobile ? 1.55 : 1.85, -1.1);
   scene.add(sunSprite);
 
-  // Ekran Konum Grubu (Sağ ortada sabit durur)
+  // Ekran Konum Grubu
   const screenAnchor = new THREE.Group();
   screenAnchor.position.set(isMobile ? 0 : 1.65, isMobile ? 0.45 : 0.0, 0);
   scene.add(screenAnchor);
@@ -173,7 +173,6 @@ if (container) {
     'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/earth_atmos_2048.jpg'
   );
   dayColorMap.colorSpace = THREE.SRGBColorSpace;
-  dayColorMap.flipY = false;
   dayColorMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
   const gltfLoader = new GLTFLoader();
@@ -181,7 +180,6 @@ if (container) {
     const glbModel = gltf.scene;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
-    // Model içindeki tüm alt düğümlerin ofsetlerini sıfırla ve materyalleri ayarla
     glbModel.traverse((child) => {
       if (child.isMesh) {
         child.geometry.computeBoundingSphere();
@@ -196,8 +194,22 @@ if (container) {
         if (child.material) {
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           mats.forEach((m) => {
+            // Modelin kendi normalMap veya emissiveMap UV ayarlarını renk haritasına birebir kopyala
+            const refTex = m.emissiveMap || m.normalMap;
             if (!m.map && !m.transparent) {
-              m.map = dayColorMap;
+              const alignedMap = dayColorMap.clone();
+              if (refTex) {
+                alignedMap.flipY = refTex.flipY;
+                alignedMap.wrapS = refTex.wrapS;
+                alignedMap.wrapT = refTex.wrapT;
+                alignedMap.offset.copy(refTex.offset);
+                alignedMap.repeat.copy(refTex.repeat);
+                alignedMap.rotation = refTex.rotation;
+              } else {
+                alignedMap.flipY = false;
+              }
+              alignedMap.needsUpdate = true;
+              m.map = alignedMap;
             } else if (m.map) {
               m.map.anisotropy = maxAniso;
               m.map.colorSpace = THREE.SRGBColorSpace;
@@ -221,7 +233,6 @@ if (container) {
       }
     });
 
-    // Gerçek geometrik merkezi hesapla ve (0, 0, 0) noktasına kilitle
     glbModel.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(glbModel);
     const size = box.getSize(new THREE.Vector3());
@@ -263,7 +274,6 @@ if (container) {
   let prevPointerY = 0;
   let scrollProgress = 0;
 
-  // Quaternion tabanlı dönüş: Dünya hangi açıda olursa olsun daima kendi merkezinde döner
   const rotQuaternion = new THREE.Quaternion();
   const deltaQuatY = new THREE.Quaternion();
   const deltaQuatX = new THREE.Quaternion();
