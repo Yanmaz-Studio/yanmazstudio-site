@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const container = document.getElementById('canvas-container');
 
@@ -9,70 +8,70 @@ if (container) {
   let currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 200);
-  camera.position.set(0, 0, isMobile ? 7.2 : 5.6);
+  const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 200);
+  camera.position.set(0, 0, isMobile ? 7.4 : 5.5);
 
   const renderer = new THREE.WebGLRenderer({
-    antialias: !isMobile,
+    antialias: true,
     alpha: true,
     powerPreference: 'high-performance'
   });
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  renderer.toneMappingExposure = 1.15;
   container.appendChild(renderer.domElement);
 
-  const pmremGenerator = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-
-  // Güneş Işığı ve Ortam Işığı
-  const sunLight = new THREE.DirectionalLight(0xffffff, currentTheme === 'dark' ? 2.6 : 3.5);
-  sunLight.position.set(5, 3, 4);
+  // Sağ üstten Dünya'ya vuran doğal güneş ışığı
+  const sunLight = new THREE.DirectionalLight(0xfff6e5, currentTheme === 'dark' ? 3.5 : 3.9);
+  sunLight.position.set(5.2, 3.6, 3.0);
   scene.add(sunLight);
 
-  const rimLight = new THREE.DirectionalLight(0x38bdf8, currentTheme === 'dark' ? 1.2 : 0.45);
-  rimLight.position.set(-5, -2, -4);
-  scene.add(rimLight);
-
-  const ambientLight = new THREE.AmbientLight(0x334155, currentTheme === 'dark' ? 0.55 : 1.1);
+  // Karanlık yüzdeki kıtaların hafifçe seçilebilmesi için düşük ortam ışığı
+  const ambientLight = new THREE.AmbientLight(0x1e293b, currentTheme === 'dark' ? 0.38 : 1.05);
   scene.add(ambientLight);
 
-  // 1. Koyu Mod: Arka Plan Uzay Yıldızları
-  const starCount = isMobile ? 650 : 1400;
-  const starGeo = new THREE.BufferGeometry();
-  const starPositions = new Float32Array(starCount * 3);
-  const starColors = new Float32Array(starCount * 3);
+  // 1. Uzay Yıldızları (Koyu Mod)
+  function createStarLayer(count, size, opacity) {
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
 
-  for (let i = 0; i < starCount; i++) {
-    const r = 18 + Math.random() * 45;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    starPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    starPositions[i * 3 + 2] = r * Math.cos(phi) - 10;
+    for (let i = 0; i < count; i++) {
+      const r = 22 + Math.random() * 50;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      pos[i * 3 + 2] = r * Math.cos(phi) - 14;
 
-    const tint = 0.8 + Math.random() * 0.2;
-    starColors[i * 3] = tint;
-    starColors[i * 3 + 1] = tint;
-    starColors[i * 3 + 2] = 1.0;
+      const tint = Math.random();
+      col[i * 3] = tint > 0.7 ? 0.85 : 1.0;
+      col[i * 3 + 1] = tint > 0.7 ? 0.92 : 0.97;
+      col[i * 3 + 2] = tint < 0.2 ? 0.88 : 1.0;
+    }
+
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+    const mat = new THREE.PointsMaterial({
+      size,
+      vertexColors: true,
+      transparent: true,
+      opacity: currentTheme === 'dark' ? opacity : 0.0,
+      depthWrite: false
+    });
+
+    return { points: new THREE.Points(geo, mat), mat, baseOpacity: opacity };
   }
 
-  starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-  starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+  const fineStars = createStarLayer(isMobile ? 550 : 1200, 0.11, 0.75);
+  const brightStars = createStarLayer(isMobile ? 140 : 300, 0.2, 0.95);
+  scene.add(fineStars.points);
+  scene.add(brightStars.points);
 
-  const starMat = new THREE.PointsMaterial({
-    size: isMobile ? 0.14 : 0.16,
-    vertexColors: true,
-    transparent: true,
-    opacity: currentTheme === 'dark' ? 0.92 : 0.0,
-    depthWrite: false
-  });
-  const starField = new THREE.Points(starGeo, starMat);
-  scene.add(starField);
-
-  // 2. Gündüz Modu: Güneş Işınları (Sunbeams / Lens Glow)
-  function createSunbeamTexture() {
+  // 2. Sağ Üst Köşeden Vuran Güneş Işınları
+  function createSunFlareTexture() {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
     canvas.height = 512;
@@ -80,128 +79,146 @@ if (container) {
     const cx = 256;
     const cy = 256;
 
-    const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 250);
-    grad.addColorStop(0, 'rgba(255, 250, 230, 0.95)');
-    grad.addColorStop(0.25, 'rgba(253, 224, 71, 0.45)');
-    grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.18)');
+    const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 250);
+    grad.addColorStop(0, 'rgba(255, 252, 240, 0.92)');
+    grad.addColorStop(0.2, 'rgba(254, 240, 195, 0.45)');
+    grad.addColorStop(0.5, 'rgba(186, 230, 253, 0.12)');
     grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 512);
 
     ctx.save();
     ctx.translate(cx, cy);
-    for (let i = 0; i < 16; i++) {
-      ctx.rotate((Math.PI * 2) / 16);
-      const rayGrad = ctx.createLinearGradient(0, 0, 250, 0);
-      rayGrad.addColorStop(0, 'rgba(255, 252, 235, 0.35)');
+    const rayAngles = [0.45, 0.7, 0.95, 2.4, 2.75, 3.85];
+    rayAngles.forEach((angle, idx) => {
+      ctx.save();
+      ctx.rotate(angle);
+      const len = idx % 2 === 0 ? 255 : 210;
+      const rayGrad = ctx.createLinearGradient(0, 0, len, 0);
+      rayGrad.addColorStop(0, 'rgba(255, 250, 235, 0.35)');
+      rayGrad.addColorStop(0.55, 'rgba(255, 245, 220, 0.08)');
       rayGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = rayGrad;
       ctx.beginPath();
-      ctx.moveTo(0, -3);
-      ctx.lineTo(250, -18);
-      ctx.lineTo(250, 18);
-      ctx.lineTo(0, 3);
+      ctx.moveTo(0, -2);
+      ctx.lineTo(len, -20);
+      ctx.lineTo(len, 20);
+      ctx.lineTo(0, 2);
       ctx.closePath();
       ctx.fill();
-    }
+      ctx.restore();
+    });
     ctx.restore();
 
     return new THREE.CanvasTexture(canvas);
   }
 
   const sunSpriteMat = new THREE.SpriteMaterial({
-    map: createSunbeamTexture(),
+    map: createSunFlareTexture(),
     transparent: true,
-    opacity: currentTheme === 'light' ? 0.95 : 0.0,
+    opacity: currentTheme === 'dark' ? 0.78 : 1.0,
     blending: THREE.AdditiveBlending,
     depthWrite: false
   });
   const sunSprite = new THREE.Sprite(sunSpriteMat);
-  sunSprite.scale.set(6.5, 6.5, 1);
-  sunSprite.position.set(isMobile ? 1.4 : 3.3, 1.85, -1.2);
+  sunSprite.scale.set(isMobile ? 5.0 : 7.2, isMobile ? 5.0 : 7.2, 1);
+  sunSprite.position.set(isMobile ? 1.55 : 3.45, isMobile ? 1.55 : 1.9, -0.8);
   scene.add(sunSprite);
 
   // 3. Dünya Pivot Grubu
   const earthPivot = new THREE.Group();
-  earthPivot.position.set(isMobile ? 0 : 1.75, isMobile ? 0.5 : 0, 0);
+  earthPivot.position.set(isMobile ? 0 : 1.65, isMobile ? 0.48 : -0.02, 0);
   scene.add(earthPivot);
 
   let earthMesh = null;
   let cloudsMesh = null;
 
-  function buildHDEarth() {
+  function buildPhotorealisticEarth() {
     const texLoader = new THREE.TextureLoader();
     texLoader.setCrossOrigin('anonymous');
 
-    // Three.js resmi GitHub deposundaki 2K gezegen kaplamaları (jsDelivr CDN)
     const baseTexUrl = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/';
 
     const colorMap = texLoader.load(`${baseTexUrl}earth_atmos_2048.jpg`);
     colorMap.colorSpace = THREE.SRGBColorSpace;
+    colorMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
     const bumpMap = texLoader.load(`${baseTexUrl}earth_normal_2048.jpg`);
     const specMap = texLoader.load(`${baseTexUrl}earth_specular_2048.jpg`);
     const cloudsMap = texLoader.load(`${baseTexUrl}earth_clouds_1024.png`);
+    cloudsMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
-    const radius = isMobile ? 1.15 : 1.45;
-    const segments = isMobile ? 48 : 72;
+    const radius = isMobile ? 1.18 : 1.52;
+    const segments = isMobile ? 64 : 96;
 
     const earthGeo = new THREE.SphereGeometry(radius, segments, segments);
     const earthMat = new THREE.MeshPhongMaterial({
       color: 0xffffff,
       map: colorMap,
       bumpMap: bumpMap,
-      bumpScale: 0.035,
+      bumpScale: 0.04,
       specularMap: specMap,
-      specular: new THREE.Color(0x3b82f6),
-      shininess: 22
+      specular: new THREE.Color(0x475569),
+      shininess: 18
     });
+
     earthMesh = new THREE.Mesh(earthGeo, earthMat);
-    earthMesh.rotation.z = THREE.MathUtils.degToRad(23.5);
+    earthMesh.rotation.y = -1.85;
+    earthMesh.rotation.x = 0.22;
+    earthMesh.rotation.z = THREE.MathUtils.degToRad(16);
     earthPivot.add(earthMesh);
 
     // Bulut Katmanı
-    const cloudGeo = new THREE.SphereGeometry(radius * 1.014, segments, segments);
-    const cloudMat = new THREE.MeshLambertMaterial({
+    const cloudGeo = new THREE.SphereGeometry(radius * 1.008, segments, segments);
+    const cloudMat = new THREE.MeshPhongMaterial({
       map: cloudsMap,
       transparent: true,
-      opacity: 0.82,
-      depthWrite: false
+      opacity: 0.88,
+      depthWrite: false,
+      shininess: 4
     });
     cloudsMesh = new THREE.Mesh(cloudGeo, cloudMat);
-    cloudsMesh.rotation.z = THREE.MathUtils.degToRad(23.5);
+    cloudsMesh.rotation.y = -1.85;
+    cloudsMesh.rotation.x = 0.22;
+    cloudsMesh.rotation.z = THREE.MathUtils.degToRad(16);
     earthPivot.add(cloudsMesh);
 
-    // Atmosfer Halesi (Fresnel Glow)
-    const atmoGeo = new THREE.SphereGeometry(radius * 1.06, segments, segments);
-    const atmoMat = new THREE.ShaderMaterial({
+    // Kalın neon halka yerine sadece güneş vuran ufukta ultra-ince doğal atmosfer kırılması
+    const thinAtmoGeo = new THREE.SphereGeometry(radius * 1.015, segments, segments);
+    const thinAtmoMat = new THREE.ShaderMaterial({
       transparent: true,
       blending: THREE.AdditiveBlending,
-      side: THREE.BackSide,
       depthWrite: false,
       uniforms: {
-        glowColor: { value: new THREE.Color(0x005EFF) }
+        sunDir: { value: new THREE.Vector3(5.2, 3.6, 3.0).normalize() },
+        atmoColor: { value: new THREE.Color(0x93c5fd) }
       },
       vertexShader: `
-        varying vec3 vNormal;
+        varying vec3 vNormalWorld;
+        varying vec3 vNormalView;
         void main() {
-          vNormal = normalize(normalMatrix * normal);
+          vNormalWorld = normalize(mat3(modelMatrix) * normal);
+          vNormalView = normalize(normalMatrix * normal);
           gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
         }
       `,
       fragmentShader: `
-        uniform vec3 glowColor;
-        varying vec3 vNormal;
+        uniform vec3 sunDir;
+        uniform vec3 atmoColor;
+        varying vec3 vNormalWorld;
+        varying vec3 vNormalView;
         void main() {
-          float intensity = pow(0.62 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
-          gl_FragColor = vec4(glowColor, 1.0) * intensity * 1.35;
+          float viewDot = clamp(dot(vNormalView, vec3(0.0, 0.0, 1.0)), 0.0, 1.0);
+          float rim = pow(1.0 - viewDot, 5.5);
+          float sunSide = smoothstep(-0.15, 0.85, dot(vNormalWorld, sunDir));
+          gl_FragColor = vec4(atmoColor, rim * sunSide * 0.65);
         }
       `
     });
-    const atmoMesh = new THREE.Mesh(atmoGeo, atmoMat);
-    earthPivot.add(atmoMesh);
+    earthPivot.add(new THREE.Mesh(thinAtmoGeo, thinAtmoMat));
   }
 
-  // Önce yerel assets/models/scene.glb varsa onu yükler, yoksa 2K HD Dünya'yı oluşturur
+  // Yerel assets/models/scene.glb varsa onu yükler, yoksa 2K fotorealistik Dünya'yı oluşturur
   const gltfLoader = new GLTFLoader();
   gltfLoader.load(
     './assets/models/scene.glb',
@@ -211,39 +228,58 @@ if (container) {
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = (isMobile ? 2.2 : 2.8) / maxDim;
+      const scale = (isMobile ? 2.2 : 2.9) / maxDim;
       model.scale.setScalar(scale);
       model.position.sub(center.multiplyScalar(scale));
       earthPivot.add(model);
     },
     undefined,
     () => {
-      buildHDEarth();
+      buildPhotorealisticEarth();
     }
   );
 
-  // Tema Değişimi (Koyu Mod: Yıldızlar | Gündüz Modu: Güneş Işınları)
+  // Tema Değişimi
   window.addEventListener('ys-theme-change', (e) => {
     currentTheme = e.detail?.theme || 'dark';
     const isDark = currentTheme === 'dark';
 
-    starMat.opacity = isDark ? 0.92 : 0.0;
-    sunSpriteMat.opacity = isDark ? 0.0 : 0.95;
-    sunLight.intensity = isDark ? 2.6 : 3.5;
-    rimLight.intensity = isDark ? 1.2 : 0.45;
-    ambientLight.intensity = isDark ? 0.55 : 1.1;
+    fineStars.mat.opacity = isDark ? fineStars.baseOpacity : 0.0;
+    brightStars.mat.opacity = isDark ? brightStars.baseOpacity : 0.0;
+    sunSpriteMat.opacity = isDark ? 0.78 : 1.0;
+    sunLight.intensity = isDark ? 3.5 : 3.9;
+    ambientLight.intensity = isDark ? 0.38 : 1.05;
   });
 
-  let mouseX = 0;
-  let mouseY = 0;
+  // Yalnızca Tıklayıp Sürükleyince Döndürme (Mouse üzerinden geçerken hareket etmez)
+  let isDragging = false;
+  let prevPointerX = 0;
+  let prevPointerY = 0;
+  let dragRotY = 0;
+  let dragRotX = 0;
   let scrollProgress = 0;
 
-  if (!isMobile) {
-    window.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
-      mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
-    }, { passive: true });
-  }
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a, button, input, textarea, select, summary, label')) return;
+    isDragging = true;
+    prevPointerX = e.clientX;
+    prevPointerY = e.clientY;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const deltaX = e.clientX - prevPointerX;
+    const deltaY = e.clientY - prevPointerY;
+    prevPointerX = e.clientX;
+    prevPointerY = e.clientY;
+
+    dragRotY += deltaX * 0.006;
+    dragRotX = Math.max(-0.65, Math.min(0.65, dragRotX + deltaY * 0.005));
+  }, { passive: true });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+  });
 
   window.addEventListener('scroll', () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -253,32 +289,35 @@ if (container) {
   window.addEventListener('resize', () => {
     const mobileNow = window.innerWidth < 768;
     camera.aspect = window.innerWidth / window.innerHeight;
-    camera.position.z = mobileNow ? 7.2 : 5.6;
+    camera.position.z = mobileNow ? 7.4 : 5.5;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  const clock = new THREE.Clock();
+  let lastTime = performance.now();
+  let autoSpinY = -1.85;
+  let cloudSpinY = -1.85;
 
-  function animate() {
+  function animate(now) {
     requestAnimationFrame(animate);
-    const elapsed = clock.getElapsedTime();
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
 
-    if (earthMesh) earthMesh.rotation.y = elapsed * 0.14;
-    if (cloudsMesh) cloudsMesh.rotation.y = elapsed * 0.18;
-
-    earthPivot.rotation.y = mouseX * 0.5;
-    earthPivot.rotation.x = mouseY * 0.35;
-
-    starField.rotation.y = elapsed * 0.015;
-    if (currentTheme === 'dark') {
-      starMat.opacity = 0.82 + Math.sin(elapsed * 2.2) * 0.12;
-    } else {
-      sunSprite.material.rotation = elapsed * 0.08;
+    // Sürükleme yapılmıyorken kendi kendine döner
+    if (!isDragging) {
+      autoSpinY += dt * 0.065;
+      cloudSpinY += dt * 0.092;
     }
 
-    const targetX = isMobile ? 0 : 1.75 - scrollProgress * 3.3;
-    const targetY = (isMobile ? 0.5 : 0) - scrollProgress * 0.85;
+    if (earthMesh) earthMesh.rotation.y = autoSpinY + dragRotY;
+    if (cloudsMesh) cloudsMesh.rotation.y = cloudSpinY + dragRotY;
+    earthPivot.rotation.x = dragRotX;
+
+    fineStars.points.rotation.y += dt * 0.006;
+    brightStars.points.rotation.y += dt * 0.009;
+
+    const targetX = isMobile ? 0 : 1.65 - scrollProgress * 3.2;
+    const targetY = (isMobile ? 0.48 : -0.02) - scrollProgress * 0.85;
 
     earthPivot.position.x += (targetX - earthPivot.position.x) * 0.05;
     earthPivot.position.y += (targetY - earthPivot.position.y) * 0.05;
@@ -286,5 +325,5 @@ if (container) {
     renderer.render(scene, camera);
   }
 
-  animate();
+  requestAnimationFrame(animate);
 }
