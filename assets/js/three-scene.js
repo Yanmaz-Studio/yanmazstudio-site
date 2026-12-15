@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const container = document.getElementById('canvas-container');
 
@@ -9,7 +10,7 @@ if (container) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 200);
-  camera.position.set(0, 0, isMobile ? 7.4 : 5.5);
+  camera.position.set(0, 0, isMobile ? 7.6 : 5.8);
 
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
@@ -19,18 +20,23 @@ if (container) {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.22;
   container.appendChild(renderer.domElement);
 
+  // PBR .glb materyallerinin renklerini doğru göstermesi için stüdyo ortam aydınlatması
+  const pmremGenerator = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = currentTheme === 'dark' ? 0.55 : 1.15;
+
   // Güneş Işığı ve Gündüz Dolgu Işığı
-  const sunLight = new THREE.DirectionalLight(0xfff8eb, currentTheme === 'dark' ? 3.2 : 3.5);
-  sunLight.position.set(4.2, 2.8, 4.2);
+  const sunLight = new THREE.DirectionalLight(0xfff8eb, currentTheme === 'dark' ? 3.2 : 3.6);
+  sunLight.position.set(4.2, 2.8, 4.5);
   scene.add(sunLight);
 
   const hemiLight = new THREE.HemisphereLight(
     0xe0f2fe,
     0x93c5fd,
-    currentTheme === 'dark' ? 0.32 : 2.15
+    currentTheme === 'dark' ? 0.45 : 2.1
   );
   scene.add(hemiLight);
 
@@ -73,7 +79,7 @@ if (container) {
   scene.add(fineStars.points);
   scene.add(brightStars.points);
 
-  // Güneş Hüzmesi
+  // Sağ Üstten Vuran Güneş Hüzmesi
   function createSunFlareTexture(isLightMode) {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -144,117 +150,86 @@ if (container) {
   sunSprite.position.set(isMobile ? 1.55 : 3.35, isMobile ? 1.55 : 1.85, -1.1);
   scene.add(sunSprite);
 
-  // Dünya Pivot Grubu
+  // Dünya Konum ve Döndürme Grubu (Ekranın sağ ortasında sabit durur, aşağı kaymaz)
   const earthPivot = new THREE.Group();
-  earthPivot.position.set(isMobile ? 0 : 1.65, isMobile ? 0.48 : -0.02, 0);
+  const baseX = isMobile ? 0 : 1.65;
+  const baseY = isMobile ? 0.45 : 0.05;
+  earthPivot.position.set(baseX, baseY, 0);
   scene.add(earthPivot);
+
+  const centerWrapper = new THREE.Group();
+  earthPivot.add(centerWrapper);
 
   let glbModel = null;
   let glbMixer = null;
   const emissiveMaterials = [];
 
-  let fallbackEarth = null;
-  let fallbackClouds = null;
-
   function updateModelTheme(isDark) {
+    scene.environmentIntensity = isDark ? 0.55 : 1.15;
     emissiveMaterials.forEach((mat) => {
-      // Koyu modda gece şehir ışıkları parlar, gündüz modunda kısılır
-      mat.emissiveIntensity = isDark ? 1.8 : 0.15;
+      mat.emissiveIntensity = isDark ? 2.0 : 0.1;
     });
   }
 
-  function buildFallbackEarth() {
-    const texLoader = new THREE.TextureLoader();
-    texLoader.setCrossOrigin('anonymous');
-    const baseTexUrl = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/';
-
-    const colorMap = texLoader.load(`${baseTexUrl}earth_atmos_2048.jpg`);
-    colorMap.colorSpace = THREE.SRGBColorSpace;
-    const bumpMap = texLoader.load(`${baseTexUrl}earth_normal_2048.jpg`);
-    const specMap = texLoader.load(`${baseTexUrl}earth_specular_2048.jpg`);
-    const cloudsMap = texLoader.load(`${baseTexUrl}earth_clouds_1024.png`);
-
-    const radius = isMobile ? 1.18 : 1.52;
-    const segments = isMobile ? 64 : 96;
-
-    fallbackEarth = new THREE.Mesh(
-      new THREE.SphereGeometry(radius, segments, segments),
-      new THREE.MeshPhongMaterial({
-        map: colorMap,
-        bumpMap,
-        bumpScale: 0.04,
-        specularMap: specMap,
-        specular: new THREE.Color(0x60a5fa),
-        shininess: 22
-      })
-    );
-    fallbackEarth.rotation.z = THREE.MathUtils.degToRad(16);
-    earthPivot.add(fallbackEarth);
-
-    fallbackClouds = new THREE.Mesh(
-      new THREE.SphereGeometry(radius * 1.008, segments, segments),
-      new THREE.MeshPhongMaterial({
-        map: cloudsMap,
-        transparent: true,
-        opacity: 0.88,
-        depthWrite: false
-      })
-    );
-    fallbackClouds.rotation.z = THREE.MathUtils.degToRad(16);
-    earthPivot.add(fallbackClouds);
-  }
-
-  // Sketchfab'dan indirip assets/models/scene.glb olarak koyduğun modeli yükler
+  // Yalnızca senin yüklediğin assets/models/scene.glb dosyasını yükler
   const gltfLoader = new GLTFLoader();
-  gltfLoader.load(
-    './assets/models/scene.glb',
-    (gltf) => {
-      glbModel = gltf.scene;
+  gltfLoader.load('./assets/models/scene.glb', (gltf) => {
+    glbModel = gltf.scene;
 
-      const box = new THREE.Box3().setFromObject(glbModel);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = (isMobile ? 2.35 : 3.05) / maxDim;
-
-      glbModel.scale.setScalar(scale);
-      glbModel.position.sub(center.multiplyScalar(scale));
-
-      // Gece ışıkları (emissiveMap) ve dokuların keskinliğini ayarla
-      const maxAniso = renderer.capabilities.getMaxAnisotropy();
-      glbModel.traverse((child) => {
-        if (child.isMesh && child.material) {
-          const mats = Array.isArray(child.material) ? child.material : [child.material];
-          mats.forEach((m) => {
-            if (m.map) m.map.anisotropy = maxAniso;
-            if (m.emissiveMap) {
-              m.emissiveMap.anisotropy = maxAniso;
-              emissiveMaterials.push(m);
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
+    glbModel.traverse((child) => {
+      if (child.isMesh && child.material) {
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach((m) => {
+          // Sketchfab glTF aktarımında gri/metalik görünmeyi engelle, renk dokusunu açığa çıkar
+          if (m.map) {
+            m.map.anisotropy = maxAniso;
+            m.map.colorSpace = THREE.SRGBColorSpace;
+            m.color.setHex(0xffffff);
+          }
+          if (typeof m.metalness === 'number' && m.metalness > 0.25) {
+            m.metalness = 0.08;
+          }
+          if (typeof m.roughness === 'number' && m.roughness < 0.4) {
+            m.roughness = 0.72;
+          }
+          if (m.emissiveMap) {
+            m.emissiveMap.anisotropy = maxAniso;
+            m.emissiveMap.colorSpace = THREE.SRGBColorSpace;
+            if (m.emissive.getHex() === 0x000000) {
+              m.emissive.setHex(0xffd27d);
             }
-          });
-        }
-      });
-
-      updateModelTheme(currentTheme === 'dark');
-      earthPivot.add(glbModel);
-
-      // Modelin içinde gömülü bulut/dönüş animasyonu varsa oynat
-      if (gltf.animations && gltf.animations.length > 0) {
-        glbMixer = new THREE.AnimationMixer(glbModel);
-        gltf.animations.forEach((clip) => {
-          const action = glbMixer.clipAction(clip);
-          action.timeScale = 0.35; // Zarif, yavaş dönüş hızı
-          action.play();
+            emissiveMaterials.push(m);
+          }
+          m.needsUpdate = true;
         });
       }
-    },
-    undefined,
-    () => {
-      buildFallbackEarth();
-    }
-  );
+    });
 
-  // Tema Değişimi
+    // Modeli tam merkezle ve ekrana sığdır
+    const box = new THREE.Box3().setFromObject(glbModel);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z) || 1;
+    const scale = (isMobile ? 2.25 : 2.95) / maxDim;
+
+    centerWrapper.scale.setScalar(scale);
+    centerWrapper.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+    centerWrapper.add(glbModel);
+
+    updateModelTheme(currentTheme === 'dark');
+
+    if (gltf.animations && gltf.animations.length > 0) {
+      glbMixer = new THREE.AnimationMixer(glbModel);
+      gltf.animations.forEach((clip) => {
+        const action = glbMixer.clipAction(clip);
+        action.timeScale = 0.35;
+        action.play();
+      });
+    }
+  });
+
+  // Tema Değişimi (Koyu Mod <-> Gündüz Modu)
   window.addEventListener('ys-theme-change', (e) => {
     currentTheme = e.detail?.theme || 'dark';
     const isDark = currentTheme === 'dark';
@@ -267,12 +242,12 @@ if (container) {
     sunSpriteMat.opacity = isDark ? 0.8 : 0.95;
     sunSpriteMat.needsUpdate = true;
 
-    sunLight.intensity = isDark ? 3.2 : 3.5;
-    hemiLight.intensity = isDark ? 0.32 : 2.15;
+    sunLight.intensity = isDark ? 3.2 : 3.6;
+    hemiLight.intensity = isDark ? 0.45 : 2.1;
     updateModelTheme(isDark);
   });
 
-  // Yalnızca Tıklayıp Sürükleyince Döndürme
+  // Yalnızca Tıklayıp Sürükleyince Döndürme (Mouse üzerinden geçerken hareket etmez)
   let isDragging = false;
   let prevPointerX = 0;
   let prevPointerY = 0;
@@ -310,14 +285,13 @@ if (container) {
   window.addEventListener('resize', () => {
     const mobileNow = window.innerWidth < 768;
     camera.aspect = window.innerWidth / window.innerHeight;
-    camera.position.z = mobileNow ? 7.4 : 5.5;
+    camera.position.z = mobileNow ? 7.6 : 5.8;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
   let lastTime = performance.now();
-  let autoSpinY = -1.85;
-  let cloudSpinY = -1.85;
+  let autoSpinY = 0;
 
   function animate(now) {
     requestAnimationFrame(animate);
@@ -325,33 +299,20 @@ if (container) {
     lastTime = now;
 
     if (!isDragging) {
-      autoSpinY += dt * 0.065;
-      cloudSpinY += dt * 0.092;
+      autoSpinY += dt * 0.08;
       if (glbMixer) glbMixer.update(dt);
     }
 
-    if (glbModel) {
-      // Modelin kendi gömülü animasyonu yoksa kodla yavaşça döndür
-      if (!glbMixer) {
-        glbModel.rotation.y = autoSpinY + dragRotY;
-      } else {
-        earthPivot.rotation.y = dragRotY;
-      }
-    } else {
-      if (fallbackEarth) fallbackEarth.rotation.y = autoSpinY + dragRotY;
-      if (fallbackClouds) fallbackClouds.rotation.y = cloudSpinY + dragRotY;
-    }
-
+    earthPivot.rotation.y = autoSpinY + dragRotY;
     earthPivot.rotation.x = dragRotX;
 
     fineStars.points.rotation.y += dt * 0.006;
     brightStars.points.rotation.y += dt * 0.009;
 
-    const targetX = isMobile ? 0 : 1.65 - scrollProgress * 3.2;
-    const targetY = (isMobile ? 0.48 : -0.02) - scrollProgress * 0.85;
-
+    // Aşağı kayma kaldırıldı; yalnızca yatayda yumuşak kayar
+    const targetX = isMobile ? 0 : 1.65 - scrollProgress * 2.8;
     earthPivot.position.x += (targetX - earthPivot.position.x) * 0.05;
-    earthPivot.position.y += (targetY - earthPivot.position.y) * 0.05;
+    earthPivot.position.y = isMobile ? 0.45 : 0.05;
 
     renderer.render(scene, camera);
   }
