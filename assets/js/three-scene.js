@@ -27,7 +27,6 @@ if (container) {
   scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = currentTheme === 'dark' ? 0.5 : 1.15;
 
-  // Güneş Işığı ve Gündüz Dolgu Işığı
   const sunLight = new THREE.DirectionalLight(0xfff8eb, currentTheme === 'dark' ? 3.2 : 3.6);
   sunLight.position.set(4.2, 2.8, 4.5);
   scene.add(sunLight);
@@ -39,7 +38,6 @@ if (container) {
   );
   scene.add(hemiLight);
 
-  // Uzay Yıldızları (Sadece Koyu Modda Görünür)
   function createStarLayer(count, size, opacity) {
     const geo = new THREE.BufferGeometry();
     const pos = new Float32Array(count * 3);
@@ -78,7 +76,6 @@ if (container) {
   scene.add(fineStars.points);
   scene.add(brightStars.points);
 
-  // Sağ Üstten Vuran Güneş Hüzmesi
   function createSunFlareTexture(isLightMode) {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -149,12 +146,10 @@ if (container) {
   sunSprite.position.set(isMobile ? 1.55 : 3.35, isMobile ? 1.55 : 1.85, -1.1);
   scene.add(sunSprite);
 
-  // Ekran Konum Grubu
   const screenAnchor = new THREE.Group();
   screenAnchor.position.set(isMobile ? 0 : 1.65, isMobile ? 0.45 : 0.0, 0);
   scene.add(screenAnchor);
 
-  // Kendi Merkezi Etrafında Dönen Grup
   const spinPivot = new THREE.Group();
   screenAnchor.add(spinPivot);
 
@@ -194,20 +189,14 @@ if (container) {
         if (child.material) {
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           mats.forEach((m) => {
-            // Modelin kendi normalMap veya emissiveMap UV ayarlarını renk haritasına birebir kopyala
-            const refTex = m.emissiveMap || m.normalMap;
             if (!m.map && !m.transparent) {
               const alignedMap = dayColorMap.clone();
-              if (refTex) {
-                alignedMap.flipY = refTex.flipY;
-                alignedMap.wrapS = refTex.wrapS;
-                alignedMap.wrapT = refTex.wrapT;
-                alignedMap.offset.copy(refTex.offset);
-                alignedMap.repeat.copy(refTex.repeat);
-                alignedMap.rotation = refTex.rotation;
-              } else {
-                alignedMap.flipY = false;
-              }
+              // glTF UV yönü ile eşleştirmek için dikey ekseni çevir
+              alignedMap.flipY = false;
+              alignedMap.wrapS = THREE.RepeatWrapping;
+              alignedMap.wrapT = THREE.RepeatWrapping;
+              alignedMap.repeat.set(1, -1);
+              alignedMap.offset.set(0, 1);
               alignedMap.needsUpdate = true;
               m.map = alignedMap;
             } else if (m.map) {
@@ -250,7 +239,6 @@ if (container) {
     updateModelTheme(currentTheme === 'dark');
   });
 
-  // Tema Değişimi
   window.addEventListener('ys-theme-change', (e) => {
     currentTheme = e.detail?.theme || 'dark';
     const isDark = currentTheme === 'dark';
@@ -268,7 +256,6 @@ if (container) {
     updateModelTheme(isDark);
   });
 
-  // Yalnızca Tıklayıp Sürükleyince Tam Kendi Merkezi Etrafında Döndürme
   let isDragging = false;
   let prevPointerX = 0;
   let prevPointerY = 0;
