@@ -1,147 +1,207 @@
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { t } from "./i18n.js";
+import { getLang } from './i18n.js';
 
-function initThreeScene() {
-  const container = document.getElementById("three-container");
-  if (!container) return;
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Mobile Menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
 
-  const scene = new THREE.Scene();
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
 
-  const camera = new THREE.PerspectiveCamera(
-    42,
-    container.clientWidth / container.clientHeight,
-    0.1,
-    100
-  );
-  camera.position.set(0, 0.3, 3.2);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-  container.appendChild(renderer.domElement);
-
-  // Stüdyo ortam aydınlatması (PBR .glb materyallerinin gerçekçi parlaması için)
-  const pmremGenerator = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.06;
-  controls.enablePan = false;
-  controls.minDistance = 1.8;
-  controls.maxDistance = 6;
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 1.4;
-
-  const loader = new GLTFLoader();
-  const localAssetPath = "./assets/models/scene.glb";
-  const remoteFallbackAsset =
-    "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb";
-
-  let loadedModel = null;
-
-  function placeModel(gltf) {
-    loadedModel = gltf.scene;
-
-    // Modeli otomatik ortala ve sahneye sığdır
-    const box = new THREE.Box3().setFromObject(loadedModel);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const scale = 1.85 / maxDim;
-
-    loadedModel.scale.setScalar(scale);
-    loadedModel.position.sub(center.multiplyScalar(scale));
-    scene.add(loadedModel);
-  }
-
-  // Önce yerel assets/models/scene.glb dosyasını dener, yoksa harici .glb asset yükler
-  loader.load(
-    localAssetPath,
-    (gltf) => placeModel(gltf),
-    undefined,
-    () => {
-      loader.load(remoteFallbackAsset, (gltf) => placeModel(gltf));
-    }
-  );
-
-  window.addEventListener("resize", () => {
-    if (!container.clientWidth || !container.clientHeight) return;
-    camera.aspect = container.clientWidth / container.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, container.clientHeight);
-  });
-
-  function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
-  }
-  animate();
-}
-
-function initContactForm() {
-  const form = document.getElementById("contact-form");
-  const statusEl = document.getElementById("form-status");
-  const submitBtn = document.getElementById("submit-btn");
-  if (!form || !statusEl || !submitBtn) return;
-
-  let lastSubmitTime = 0;
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(form);
-    if (formData.get("_honey")) return;
-
-    const now = Date.now();
-    if (now - lastSubmitTime < 15000) {
-      statusEl.textContent = t("form_cooldown");
-      return;
-    }
-
-    submitBtn.disabled = true;
-    statusEl.textContent = t("form_sending");
-
-    try {
-      const response = await fetch("https://formsubmit.co/ajax/iletisim@yanmazstudio.com", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
-          _subject: "Yanmaz Studio Website Contact"
-        })
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
       });
+    });
+  }
 
-      if (!response.ok) throw new Error("Form request failed");
-
-      lastSubmitTime = Date.now();
-      statusEl.textContent = t("form_success");
-      form.reset();
-    } catch {
-      statusEl.textContent = t("form_error");
-      const subject = encodeURIComponent("Yanmaz Studio Contact");
-      const body = encodeURIComponent(
-        `Name: ${formData.get("name")}\nEmail: ${formData.get("email")}\n\n${formData.get("message")}`
-      );
-      window.location.href = `mailto:iletisim@yanmazstudio.com?subject=${subject}&body=${body}`;
-    } finally {
-      submitBtn.disabled = false;
-    }
+  // 2. Spotlight Hover Glow
+  document.querySelectorAll('.spotlight-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    }, { passive: true });
   });
-}
 
-document.addEventListener("DOMContentLoaded", () => {
-  initThreeScene();
-  initContactForm();
+  // 3. SpeakTrek Learn Language Bridge Widget
+  const pairData = {
+    'tr-es': { src: 'Kahve siparişi nasıl verilir?', tgt: '¿Me pones un café, por favor?' },
+    'en-jp': { src: 'Where is the nearest station?', tgt: '一番近い駅はどこですか？' },
+    'de-fr': { src: 'Ich möchte ein Ticket kaufen.', tgt: 'Je voudrais acheter un billet.' }
+  };
+
+  const pairTabs = document.getElementById('speaktrekPairs');
+  const previewBox = document.getElementById('speaktrekPreview');
+
+  if (pairTabs && previewBox) {
+    pairTabs.querySelectorAll('.pair-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        pairTabs.querySelectorAll('.pair-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const item = pairData[tab.getAttribute('data-pair')];
+        if (item) {
+          previewBox.innerHTML = `
+            <div class="bubble bubble-src">${item.src}</div>
+            <div class="bubble bubble-tgt">${item.tgt}</div>
+          `;
+        }
+      });
+    });
+  }
+
+  // 4. Lobby Rush Hotel Floor Upgrade Simulator
+  const upgradeBtn = document.getElementById('lobbyUpgradeBtn');
+  const floorsEl = document.getElementById('lobbyFloors');
+  const staffEl = document.getElementById('lobbyStaff');
+  const ratingEl = document.getElementById('lobbyRating');
+
+  if (upgradeBtn && floorsEl && staffEl && ratingEl) {
+    let floor = 2;
+    upgradeBtn.addEventListener('click', () => {
+      floor = floor >= 5 ? 1 : floor + 1;
+      floorsEl.textContent = `${floor} / 5`;
+      staffEl.textContent = `${floor * 2 - 1} Active`;
+      ratingEl.textContent = `★ ${(4.0 + floor * 0.2).toFixed(1)}`;
+    });
+  }
+
+  // 5. Contact Topic Pills & Copy Email
+  const topicPills = document.getElementById('topicPills');
+  const topicInput = document.getElementById('topicInput');
+  if (topicPills && topicInput) {
+    topicPills.querySelectorAll('.pill-btn').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        topicPills.querySelectorAll('.pill-btn').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        topicInput.value = pill.getAttribute('data-topic') || 'SpeakTrek Learn';
+      });
+    });
+  }
+
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText('iletisim@yanmazstudio.com');
+      const span = copyBtn.querySelector('span');
+      const old = span.textContent;
+      span.textContent = getLang() === 'tr' ? 'Kopyalandı' : 'Copied';
+      setTimeout(() => { span.textContent = old; }, 2000);
+    });
+  }
+
+  // 6. Help Center (support.html) Filter Tabs
+  const faqFilters = document.getElementById('faqFilters');
+  const faqList = document.getElementById('faqList');
+  if (faqFilters && faqList) {
+    const applyFaqFilter = (filter) => {
+      faqFilters.querySelectorAll('.filter-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === filter);
+      });
+      faqList.querySelectorAll('.faq-item').forEach((item) => {
+        const cat = item.getAttribute('data-cat');
+        item.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
+      });
+    };
+
+    faqFilters.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyFaqFilter(btn.getAttribute('data-filter')));
+    });
+
+    const appParam = new URLSearchParams(window.location.search).get('app');
+    if (appParam) applyFaqFilter(appParam);
+  }
+
+  // 7. Circular Scroll-to-Top Progress Button
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const progressCircle = document.getElementById('progressCircle');
+  const circumference = 2 * Math.PI * 21;
+
+  if (scrollTopBtn && progressCircle) {
+    const updateScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+      progressCircle.style.strokeDashoffset = String(circumference - progress * circumference);
+      scrollTopBtn.classList.toggle('visible', scrollTop > 220);
+    };
+
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // 8. Contact Form Submission
+  const form = document.getElementById('contactForm');
+  const messageInput = document.getElementById('messageInput');
+  const charCount = document.getElementById('charCount');
+  const feedback = document.getElementById('formFeedback');
+  const successBox = document.getElementById('contactSuccess');
+  const resetBtn = document.getElementById('resetFormBtn');
+  const submitBtn = document.getElementById('submitBtn');
+
+  if (messageInput && charCount) {
+    messageInput.addEventListener('input', () => {
+      charCount.textContent = String(messageInput.value.length);
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      feedback.textContent = '';
+      feedback.className = 'form-feedback';
+
+      const hp = document.getElementById('website').value.trim();
+      if (hp) return;
+
+      const name = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const topic = document.getElementById('topicInput').value.trim();
+      const message = messageInput.value.trim();
+      const isTr = getLang() === 'tr';
+
+      if (name.length < 2 || !email.includes('@') || message.length < 15) {
+        feedback.textContent = isTr
+          ? 'Lütfen adınızı, geçerli e-posta adresinizi ve en az 15 karakterlik mesajınızı girin.'
+          : 'Please enter your name, a valid email address, and a message of at least 15 characters.';
+        feedback.classList.add('error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/iletisim@yanmazstudio.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name, email, topic, message, _subject: `[Yanmaz Studio] ${topic}` })
+        });
+        if (!res.ok) throw new Error('Failed');
+
+        form.hidden = true;
+        successBox.hidden = false;
+        form.reset();
+        if (charCount) charCount.textContent = '0';
+      } catch {
+        window.location.href = `mailto:iletisim@yanmazstudio.com?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(message)}`;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  if (resetBtn && form && successBox) {
+    resetBtn.addEventListener('click', () => {
+      successBox.hidden = true;
+      form.hidden = false;
+    });
+  }
 });
