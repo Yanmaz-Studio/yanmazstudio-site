@@ -20,22 +20,22 @@ if (container) {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = 1.25;
   container.appendChild(renderer.domElement);
 
   const pmremGenerator = new THREE.PMREMGenerator(renderer);
   scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
 
   // Güneş Işığı ve Ortam Işığı
-  const sunLight = new THREE.DirectionalLight(0xffffff, currentTheme === 'dark' ? 2.4 : 3.4);
+  const sunLight = new THREE.DirectionalLight(0xffffff, currentTheme === 'dark' ? 2.6 : 3.5);
   sunLight.position.set(5, 3, 4);
   scene.add(sunLight);
 
-  const rimLight = new THREE.DirectionalLight(0x38bdf8, currentTheme === 'dark' ? 1.1 : 0.4);
+  const rimLight = new THREE.DirectionalLight(0x38bdf8, currentTheme === 'dark' ? 1.2 : 0.45);
   rimLight.position.set(-5, -2, -4);
   scene.add(rimLight);
 
-  const ambientLight = new THREE.AmbientLight(0x1e3a8a, currentTheme === 'dark' ? 0.35 : 0.95);
+  const ambientLight = new THREE.AmbientLight(0x334155, currentTheme === 'dark' ? 0.55 : 1.1);
   scene.add(ambientLight);
 
   // 1. Koyu Mod: Arka Plan Uzay Yıldızları
@@ -88,7 +88,6 @@ if (container) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 512);
 
-    // Işın huzmeleri
     ctx.save();
     ctx.translate(cx, cy);
     for (let i = 0; i < 16; i++) {
@@ -132,7 +131,10 @@ if (container) {
 
   function buildHDEarth() {
     const texLoader = new THREE.TextureLoader();
-    const baseTexUrl = 'https://unpkg.com/three@0.170.0/examples/textures/planets/';
+    texLoader.setCrossOrigin('anonymous');
+
+    // Three.js resmi GitHub deposundaki 2K gezegen kaplamaları (jsDelivr CDN)
+    const baseTexUrl = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/';
 
     const colorMap = texLoader.load(`${baseTexUrl}earth_atmos_2048.jpg`);
     colorMap.colorSpace = THREE.SRGBColorSpace;
@@ -145,6 +147,7 @@ if (container) {
 
     const earthGeo = new THREE.SphereGeometry(radius, segments, segments);
     const earthMat = new THREE.MeshPhongMaterial({
+      color: 0xffffff,
       map: colorMap,
       bumpMap: bumpMap,
       bumpScale: 0.035,
@@ -226,9 +229,9 @@ if (container) {
 
     starMat.opacity = isDark ? 0.92 : 0.0;
     sunSpriteMat.opacity = isDark ? 0.0 : 0.95;
-    sunLight.intensity = isDark ? 2.4 : 3.4;
-    rimLight.intensity = isDark ? 1.1 : 0.4;
-    ambientLight.intensity = isDark ? 0.35 : 0.95;
+    sunLight.intensity = isDark ? 2.6 : 3.5;
+    rimLight.intensity = isDark ? 1.2 : 0.45;
+    ambientLight.intensity = isDark ? 0.55 : 1.1;
   });
 
   let mouseX = 0;
@@ -267,7 +270,6 @@ if (container) {
     earthPivot.rotation.y = mouseX * 0.5;
     earthPivot.rotation.x = mouseY * 0.35;
 
-    // Yıldızların yavaş dönüşü ve hafif parıldaması
     starField.rotation.y = elapsed * 0.015;
     if (currentTheme === 'dark') {
       starMat.opacity = 0.82 + Math.sin(elapsed * 2.2) * 0.12;
