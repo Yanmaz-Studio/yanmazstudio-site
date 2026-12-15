@@ -1,0 +1,156 @@
+{
+  "nav": {
+    "products": "Products",
+    "approach": "Approach",
+    "support": "Support",
+    "contact": "Contact"
+  },
+  "hero": {
+    "badge": "Independent App & Game Studio",
+    "title": "Crafting intelligent apps and tactile 3D worlds.",
+    "subtitle": "We build AI-assisted multilingual learning tools and responsive arcade simulations engineered for speed, clarity, and daily utility.",
+    "ctaPrimary": "Explore Studio Work",
+    "ctaSecondary": "Get in Touch",
+    "m1": "Core Focus",
+    "m2": "Fluid Native Feel",
+    "m3": "Cross-Platform"
+  },
+  "products": {
+    "kicker": "STUDIO LINEUP",
+    "title": "Products built with precision",
+    "subtitle": "Interactive previews of our flagship applications in active development.",
+    "statusDev": "In Development",
+    "supportLink": "Support",
+    "privacyLink": "Privacy →",
+    "speaktrek": {
+      "cat": "Multilingual AI Learning",
+      "desc": "Learn any language through another language you already speak. Powered by adaptive AI conversation scenarios, instant corrections, and cross-lingual practice loops.",
+      "widgetTitle": "LIVE LANGUAGE BRIDGE"
+    },
+    "lobby": {
+      "cat": "3D Arcade Simulation",
+      "desc": "Build and scale a bustling 3D hotel from a single lobby desk. Check in guests, clean suites, hire staff, and unlock upper floors in a crisp, tactile arcade loop.",
+      "widgetTitle": "HOTEL EXPANSION LOOP",
+      "upgradeBtn": "+ Upgrade Floor",
+      "statFloor": "Floors",
+      "statStaff": "Staff",
+      "statRating": "Rating"
+    }
+  },
+  "approach": {
+    "kicker": "ENGINEERING & DESIGN",
+    "title": "How we craft software",
+    "p1": {
+      "title": "Performance Without Compromise",
+      "desc": "Lightweight memory footprints, instant cold starts, and smooth 60fps interaction across both entry-level and flagship devices."
+    },
+    "p2": {
+      "title": "Purposeful AI Architecture",
+      "desc": "AI is integrated where it unlocks real utility—such as cross-language dialogue coaching—paired with deterministic fallback rules."
+    },
+    "p3": {
+      "title": "Privacy by Default",
+      "desc": "Zero personal data resale, encrypted transport, and clear self-service account deletion options built directly into our workflow."
+    }
+  },
+  "contact": {
+    "kicker": "CONTACT & SUPPORT",
+    "title": "Direct Studio Inbox",
+    "desc": "Need help with SpeakTrek Learn or Lobby Rush, store verification, or business inquiries? Send a message directly to our inbox.",
+    "directLabel": "OFFICIAL EMAIL",
+    "copyBtn": "Copy",
+    "note1": "Average response time: 24–48 hours",
+    "note2": "Account & data deletion completed within 14 business days",
+    "form": {
+      "topicLabel": "Topic",
+      "t1": "SpeakTrek Learn",
+      "t2": "Lobby Rush",
+      "t3": "Privacy & Data",
+      "t4": "General / Store",
+      "nameLabel": "Your Name",
+      "namePlaceholder": "Alex Morgan",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "alex@example.com",
+      "msgLabel": "Message",
+      "msgPlaceholder": "Write your message here (minimum 15 characters)...",
+      "submitBtn": "Send Message"
+    },
+    "success": {
+      "title": "Message Delivered",
+      "desc": "Thank you for reaching out. Your message has been sent to iletisim@yanmazstudio.com and we will respond shortly.",
+      "newBtn": "Send Another Message"
+    }
+  },
+  "support": {
+    "kicker": "HELP CENTER",
+    "title": "App Support & Frequently Asked Questions",
+    "subtitle": "Find quick answers for SpeakTrek Learn and Lobby Rush (Otelcim), manage account data, or report a technical issue.",
+    "fAll": "All Products",
+    "fSpeaktrek": "SpeakTrek Learn",
+    "fLobby": "Lobby Rush (Otelcim)",
+    "fAccount": "Account & Data",
+    "q1": {
+      "q": "How does cross-language learning work in SpeakTrek Learn?",
+      "a": "SpeakTrek Learn allows you to choose any base language you already know and practice a target language through structured AI dialogue scenarios, vocabulary bridges, and real-time feedback."
+    },
+    "q2": {
+      "q": "Can I sync my learning progress across multiple devices?",
+      "a": "Your progress is stored locally on your device by default. If you create an optional account in the app, your progress is securely synced to our cloud server so you can continue on another device."
+    },
+    "q3": {
+      "q": "My game progress in Lobby Rush didn't restore after reinstalling. What should I do?",
+      "a": "Offline guest progress is stored locally on your device and removed when the app is uninstalled. If you linked a cloud profile or Google Play Games / Game Center account, sign back in from Settings → Restore Progress. Otherwise, contact us with your player ID."
+    },
+    "q4": {
+      "q": "How do I report a bug or performance issue in Lobby Rush?",
+      "a": "Please send your device model, OS version, and a short description of the issue via our contact form or email iletisim@yanmazstudio.com so we can reproduce and fix it in the next patch."
+    },
+    "q5": {
+      "q": "How do I permanently delete my account and personal data?",
+      "a": "Send an email to iletisim@yanmazstudio.com with the subject "Data Deletion Request", specifying the app name (SpeakTrek Learn or Lobby Rush) and your registered email address. All server-side records are permanently deleted within 14 business days."
+    },
+    "ctaTitle": "Still need assistance?",
+    "ctaDesc": "Reach our studio team directly and we will get back to you within 24–48 hours.",
+    "ctaBtn": "Open Contact Form"
+  },
+  "footer": {
+    "privacy": "Privacy Policy",
+    "deletion": "Data Deletion",
+    "support": "Help Center"
+  },
+  "legal": {
+    "kicker": "LEGAL & STORE COMPLIANCE",
+    "title": "Privacy Policy",
+    "updated": "Last updated: December 15, 2026 • Yanmaz Studio",
+    "intro": "This policy covers the apps developed by Yanmaz Studio (SpeakTrek Learn and Lobby Rush / Otelcim).",
+    "s1": {
+      "title": "Information we collect",
+      "li1": "Data stored on your device: game progress, settings, and learning progress are stored on your device.",
+      "li2": "Account information: if you create an account in an app, your email address and progress may be stored on a secure server to provide the service.",
+      "li3": "Notifications: if you allow notifications, the technical information needed to send reminders is used."
+    },
+    "s2": {
+      "title": "How we use information",
+      "p1": "We use information only to run the apps, save your progress, and improve the apps. All data transmitted between our apps and servers is encrypted in transit (HTTPS/TLS). We do not sell your personal data or share it with third parties for advertising."
+    },
+    "s3": {
+      "title": "Third-party services",
+      "p1": "The apps may use trusted service providers for hosting and data storage. These providers process data only to provide the service under strict security standards."
+    },
+    "s4": {
+      "title": "Children's privacy",
+      "p1": "Our apps do not knowingly collect personal data from children under 13."
+    },
+    "s5": {
+      "title": "Deleting your data",
+      "p1": "To request permanent deletion of your account and server-stored data without installing the app, email iletisim@yanmazstudio.com with the subject "Data Deletion Request" along with the app name and your registered email address. Eligible data is permanently deleted within 14 business days. Data stored locally on your device is removed immediately when you uninstall the app."
+    },
+    "s6": {
+      "title": "Changes",
+      "p1": "We may update this policy. The current version is always on this page."
+    },
+    "s7": {
+      "title": "Contact"
+    }
+  }
+}
