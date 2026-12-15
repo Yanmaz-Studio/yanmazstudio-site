@@ -18,18 +18,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
 </head>
 <body>
   <div class="bg-grid-overlay" aria-hidden="true"></div>
 
-  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="Yanmaz Studio Home">
-        <!-- LOGO YERİ: Logonu assets/img/logo.svg olarak ekleyince aşağıdaki satırın yorumunu kaldır -->
-        <!-- <img src="assets/img/logo.svg" alt="Yanmaz Studio Logo" class="brand-logo" /> -->
         <span class="brand-badge" aria-hidden="true"></span>
         <span class="brand-text">YANMAZ STUDIO</span>
       </a>
@@ -37,20 +33,18 @@
       <nav class="nav-links" id="navLinks">
         <a href="index.html#products" data-i18n="nav.products">Products</a>
         <a href="index.html#approach" data-i18n="nav.approach">Approach</a>
-        <a href="support.html" class="" data-i18n="nav.support">Support</a>
+        <a href="support.html" data-i18n="nav.support">Support</a>
         <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
-        <!-- Language Switcher (Default EN) -->
         <div class="lang-switch" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <span class="lang-sep">/</span>
           <button type="button" class="lang-btn" data-lang="tr">TR</button>
         </div>
 
-        <!-- Theme Toggle (Light / Dark saved in localStorage) -->
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Color Theme" title="Switch Theme">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Color Theme">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -111,7 +105,7 @@
         <section id="data-deletion" class="highlight-box">
           <h2 data-i18n="legal.s5.title">Deleting your data</h2>
           <p data-i18n="legal.s5.p1">
-            To request permanent deletion of your account and server-stored data without installing the app, email iletisim@yanmazstudio.com with the subject "Data Deletion Request" along with the app name and your registered email address. Eligible data is permanently deleted within 14 business days. Data stored locally on your device is removed immediately when you uninstall the app.
+            To request permanent deletion of your account and server-stored data without installing the app, email iletisim@yanmazstudio.com with the subject 'Data Deletion Request' along with the app name and your registered email address. Eligible data is permanently deleted within 14 business days. Data stored locally on your device is removed immediately when you uninstall the app.
           </p>
         </section>
 
@@ -132,7 +126,6 @@
     </div>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
@@ -144,32 +137,23 @@
         </div>
       </div>
 
-      <!-- Social & Store Links -->
       <div class="footer-socials" aria-label="Official Channels & Stores">
-        <!-- Instagram (@speaktreklearn) -->
         <a href="https://instagram.com/speaktreklearn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram @speaktreklearn" title="Instagram (@speaktreklearn)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
         </a>
-
-        <!-- Direct Email -->
         <a href="mailto:iletisim@yanmazstudio.com" class="social-btn" aria-label="Email Yanmaz Studio" title="iletisim@yanmazstudio.com">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </a>
-
-        <!-- GOOGLE PLAY STORE LİNKİ: Mağaza açılınca href="#" yerine geliştirici sayfanı yaz -->
-        <a href="#" class="social-btn store-placeholder" aria-label="Google Play Developer Page" title="Google Play (Coming Soon)">
+        <a href="#" class="social-btn" aria-label="Google Play Developer Page" title="Google Play (Coming Soon)">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.46-1.27V3.084c0-.49.176-.937.46-1.27zm11.243 11.246l2.796 2.796-11.27 6.425 8.474-9.221zm3.896-2.22l2.49 1.42c.71.405.71 1.075 0 1.48l-2.49 1.42-3.035-3.035 3.035-1.285zM6.379 1.719l11.27 6.425-2.796 2.796-8.474-9.221z"/></svg>
         </a>
-
-        <!-- APP STORE LİNKİ: Mağaza açılınca href="#" yerine geliştirici sayfanı yaz -->
-        <a href="#" class="social-btn store-placeholder" aria-label="Apple App Store Developer Page" title="App Store (Coming Soon)">
+        <a href="#" class="social-btn" aria-label="Apple App Store Developer Page" title="App Store (Coming Soon)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- Scroll-to-Top Progress Button -->
   <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
     <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
       <circle class="progress-ring-bg" cx="24" cy="24" r="21" stroke-width="2.5" fill="none" />
@@ -178,8 +162,8 @@
     <svg class="arrow-up" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
   </button>
 
-  <script src="assets/js/theme.js" defer></script>
-  <script src="assets/js/i18n.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script type="module" src="./assets/js/theme.js"></script>
+  <script type="module" src="./assets/js/i18n.js"></script>
+  <script type="module" src="./assets/js/main.js"></script>
 </body>
 </html>
