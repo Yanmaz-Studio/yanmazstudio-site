@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yanmaz Studio — AI Language Apps &amp; 3D Mobile Games</title>
+  <meta name="description" content="Yanmaz Studio designs and engineers AI-powered multilingual learning apps and fast-paced 3D mobile games." />
+
+  <!-- Anti-Flash Theme Init -->
+  <script>
+    (function() {
+      const saved = localStorage.getItem('ys_theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+
+  <!-- Fonts: Geist (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Architectural Grid & Interactive 3D Canvas -->
+  <div class="bg-grid-overlay" aria-hidden="true"></div>
+  <div id="canvas-container" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Yanmaz Studio Home">
+        <!-- LOGO YERİ: Logonu assets/img/logo.svg olarak ekleyince aşağıdaki satırın yorumunu kaldır -->
+        <!-- <img src="assets/img/logo.svg" alt="Yanmaz Studio Logo" class="brand-logo" /> -->
+        <span class="brand-badge" aria-hidden="true"></span>
+        <span class="brand-text">YANMAZ STUDIO</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#products" data-i18n="nav.products">Products</a>
+        <a href="#approach" data-i18n="nav.approach">Approach</a>
+        <a href="support.html" class="" data-i18n="nav.support">Support</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Language Switcher (Default EN) -->
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <span class="lang-sep">/</span>
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+        </div>
+
+        <!-- Theme Toggle (Light / Dark saved in localStorage) -->
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Color Theme" title="Switch Theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow gsap-hero">
+            <span class="status-dot"></span>
+            <span data-i18n="hero.badge">Independent App &amp; Game Studio</span>
+          </div>
+          <h1 class="gsap-hero" data-i18n="hero.title">Crafting intelligent apps and tactile 3D worlds.</h1>
+          <p class="hero-desc gsap-hero" data-i18n="hero.subtitle">
+            We build AI-assisted multilingual learning tools and responsive arcade simulations engineered for speed, clarity, and daily utility.
+          </p>
+          <div class="hero-cta gsap-hero">
+            <a href="#products" class="btn btn-primary magnetic-btn" data-i18n="hero.ctaPrimary">Explore Studio Work</a>
+            <a href="#contact" class="btn btn-secondary magnetic-btn" data-i18n="hero.ctaSecondary">Get in Touch</a>
+          </div>
+
+          <div class="hero-metrics gsap-hero">
+            <div class="metric-pill">
+              <span class="metric-val">AI + 3D</span>
+              <span class="metric-lbl" data-i18n="hero.m1">Core Focus</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-pill">
+              <span class="metric-val">60 FPS</span>
+              <span class="metric-lbl" data-i18n="hero.m2">Fluid Native Feel</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-pill">
+              <span class="metric-val">iOS &amp; Android</span>
+              <span class="metric-lbl" data-i18n="hero.m3">Cross-Platform</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Products Showcase -->
+    <section id="products" class="section">
+      <div class="container">
+        <div class="section-head gsap-reveal">
+          <span class="section-kicker" data-i18n="products.kicker">STUDIO LINEUP</span>
+          <h2 data-i18n="products.title">Products built with precision</h2>
+          <p data-i18n="products.subtitle">Interactive previews of our flagship applications in active development.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Bento Card 1: SpeakTrek Learn -->
+          <article class="bento-card spotlight-card gsap-reveal">
+            <div class="card-glow"></div>
+            <div class="bento-top">
+              <span class="tag tag-live" data-i18n="products.statusDev">In Development</span>
+              <span class="category" data-i18n="products.speaktrek.cat">Multilingual AI Learning</span>
+            </div>
+
+            <div class="bento-body">
+              <h3>SpeakTrek Learn</h3>
+              <p data-i18n="products.speaktrek.desc">
+                Learn any language through another language you already speak. Powered by adaptive AI conversation scenarios, instant corrections, and cross-lingual practice loops.
+              </p>
+
+              <!-- Interactive Live Language Bridge Widget -->
+              <div class="mini-widget widget-speaktrek" aria-label="Interactive Language Bridge Preview">
+                <div class="widget-header">
+                  <span class="widget-label" data-i18n="products.speaktrek.widgetTitle">LIVE LANGUAGE BRIDGE</span>
+                  <div class="lang-pair-tabs" id="speaktrekPairs">
+                    <button type="button" class="pair-tab active" data-pair="tr-es">TR ↔ ES</button>
+                    <button type="button" class="pair-tab" data-pair="en-jp">EN ↔ JP</button>
+                    <button type="button" class="pair-tab" data-pair="de-fr">DE ↔ FR</button>
+                  </div>
+                </div>
+                <div class="widget-dialogue" id="speaktrekPreview">
+                  <div class="bubble bubble-src">Kahve siparişi nasıl verilir?</div>
+                  <div class="bubble bubble-tgt">¿Me pones un café, por favor?</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-footer">
+              <div class="footer-meta">
+                <span class="platform">Android • iOS</span>
+                <a href="https://instagram.com/speaktreklearn" target="_blank" rel="noopener" class="insta-inline">@speaktreklearn ↗</a>
+              </div>
+              <div class="footer-actions">
+                <a href="support.html?app=speaktrek" class="text-link" data-i18n="products.supportLink">Support</a>
+                <a href="privacy-policy.html#speaktrek" class="text-link" data-i18n="products.privacyLink">Privacy →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento Card 2: Lobby Rush (Otelcim) -->
+          <article class="bento-card spotlight-card gsap-reveal">
+            <div class="card-glow"></div>
+            <div class="bento-top">
+              <span class="tag tag-dev" data-i18n="products.statusDev">In Development</span>
+              <span class="category" data-i18n="products.lobby.cat">3D Arcade Simulation</span>
+            </div>
+
+            <div class="bento-body">
+              <h3>Lobby Rush <span class="sub-name">(Otelcim)</span></h3>
+              <p data-i18n="products.lobby.desc">
+                Build and scale a bustling 3D hotel from a single lobby desk. Check in guests, clean suites, hire staff, and unlock upper floors in a crisp, tactile arcade loop.
+              </p>
+
+              <!-- Interactive Hotel Floor Simulator Widget -->
+              <div class="mini-widget widget-lobby" aria-label="Interactive Hotel Upgrade Preview">
+                <div class="widget-header">
+                  <span class="widget-label" data-i18n="products.lobby.widgetTitle">HOTEL EXPANSION LOOP</span>
+                  <button type="button" class="upgrade-sim-btn" id="lobbyUpgradeBtn" data-i18n="products.lobby.upgradeBtn">+ Upgrade Floor</button>
+                </div>
+                <div class="lobby-stats">
+                  <div class="stat-box">
+                    <span class="stat-k" data-i18n="products.lobby.statFloor">Floors</span>
+                    <span class="stat-v" id="lobbyFloors">2 / 5</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-k" data-i18n="products.lobby.statStaff">Staff</span>
+                    <span class="stat-v" id="lobbyStaff">3 Active</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-k" data-i18n="products.lobby.statRating">Rating</span>
+                    <span class="stat-v" id="lobbyRating">★ 4.2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-footer">
+              <div class="footer-meta">
+                <span class="platform">Android • iOS • Web</span>
+              </div>
+              <div class="footer-actions">
+                <a href="support.html?app=lobby-rush" class="text-link" data-i18n="products.supportLink">Support</a>
+                <a href="privacy-policy.html#lobby-rush" class="text-link" data-i18n="products.privacyLink">Privacy →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Approach Section -->
+    <section id="approach" class="section section-alt">
+      <div class="container">
+        <div class="section-head gsap-reveal">
+          <span class="section-kicker" data-i18n="approach.kicker">ENGINEERING &amp; DESIGN</span>
+          <h2 data-i18n="approach.title">How we craft software</h2>
+        </div>
+
+        <div class="principles-list">
+          <div class="principle-row gsap-reveal">
+            <div class="principle-num">01</div>
+            <div class="principle-main">
+              <h3 data-i18n="approach.p1.title">Performance Without Compromise</h3>
+              <p data-i18n="approach.p1.desc">Lightweight memory footprints, instant cold starts, and smooth 60fps interaction across both entry-level and flagship devices.</p>
+            </div>
+            <span class="principle-tag">60 FPS / Low Latency</span>
+          </div>
+
+          <div class="principle-row gsap-reveal">
+            <div class="principle-num">02</div>
+            <div class="principle-main">
+              <h3 data-i18n="approach.p2.title">Purposeful AI Architecture</h3>
+              <p data-i18n="approach.p2.desc">AI is integrated where it unlocks real utility—such as cross-language dialogue coaching—paired with deterministic fallback rules.</p>
+            </div>
+            <span class="principle-tag">Multilingual Core</span>
+          </div>
+
+          <div class="principle-row gsap-reveal">
+            <div class="principle-num">03</div>
+            <div class="principle-main">
+              <h3 data-i18n="approach.p3.title">Privacy by Default</h3>
+              <p data-i18n="approach.p3.desc">Zero personal data resale, encrypted transport, and clear self-service account deletion options built directly into our workflow.</p>
+            </div>
+            <span class="principle-tag">Store Compliant</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Split Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-split gsap-reveal">
+          <!-- Left Column: Studio Info -->
+          <div class="contact-info">
+            <span class="section-kicker" data-i18n="contact.kicker">CONTACT &amp; SUPPORT</span>
+            <h2 data-i18n="contact.title">Direct Studio Inbox</h2>
+            <p class="contact-lead" data-i18n="contact.desc">
+              Need help with SpeakTrek Learn or Lobby Rush, store verification, or business inquiries? Send a message directly to our inbox.
+            </p>
+
+            <div class="direct-mail-card">
+              <div class="mail-meta">
+                <span class="mail-label" data-i18n="contact.directLabel">OFFICIAL EMAIL</span>
+                <a href="mailto:iletisim@yanmazstudio.com" class="mail-address">iletisim@yanmazstudio.com</a>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address">
+                <span data-i18n="contact.copyBtn">Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-notes">
+              <div class="note-row">
+                <span class="note-dot"></span>
+                <span data-i18n="contact.note1">Average response time: 24–48 hours</span>
+              </div>
+              <div class="note-row">
+                <span class="note-dot"></span>
+                <span data-i18n="contact.note2">Account &amp; data deletion completed within 14 business days</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Protected Glass Form -->
+          <div class="contact-form-wrap spotlight-card">
+            <div class="card-glow"></div>
+            <form id="contactForm" class="contact-form" novalidate>
+              <!-- Honeypot Field (Invisible Bot Trap) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <!-- Topic Pills -->
+              <div class="form-group">
+                <label class="form-label" data-i18n="contact.form.topicLabel">Topic</label>
+                <div class="topic-pills" id="topicPills" role="radiogroup" aria-label="Inquiry Topic">
+                  <button type="button" class="pill-btn active" data-topic="SpeakTrek Learn" data-i18n="contact.form.t1">SpeakTrek Learn</button>
+                  <button type="button" class="pill-btn" data-topic="Lobby Rush (Otelcim)" data-i18n="contact.form.t2">Lobby Rush</button>
+                  <button type="button" class="pill-btn" data-topic="Privacy & Data" data-i18n="contact.form.t3">Privacy &amp; Data</button>
+                  <button type="button" class="pill-btn" data-topic="General & Store" data-i18n="contact.form.t4">General / Store</button>
+                </div>
+                <input type="hidden" id="topicInput" name="topic" value="SpeakTrek Learn" />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nameInput" class="form-label" data-i18n="contact.form.nameLabel">Your Name</label>
+                  <input
+                    type="text"
+                    id="nameInput"
+                    name="name"
+                    class="form-control"
+                    minlength="2"
+                    maxlength="60"
+                    required
+                    data-i18n-placeholder="contact.form.namePlaceholder"
+                    placeholder="Alex Morgan"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="emailInput" class="form-label" data-i18n="contact.form.emailLabel">Email Address</label>
+                  <input
+                    type="email"
+                    id="emailInput"
+                    name="email"
+                    class="form-control"
+                    maxlength="120"
+                    required
+                    data-i18n-placeholder="contact.form.emailPlaceholder"
+                    placeholder="alex@example.com"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="messageInput" class="form-label" data-i18n="contact.form.msgLabel">Message</label>
+                  <span class="char-counter"><span id="charCount">0</span> / 1500</span>
+                </div>
+                <textarea
+                  id="messageInput"
+                  name="message"
+                  class="form-control form-textarea"
+                  rows="4"
+                  minlength="15"
+                  maxlength="1500"
+                  required
+                  data-i18n-placeholder="contact.form.msgPlaceholder"
+                  placeholder="Write your message here (minimum 15 characters)..."
+                ></textarea>
+              </div>
+
+              <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+              <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                <span class="btn-label" data-i18n="contact.form.submitBtn">Send Message</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </form>
+
+            <!-- Success Card -->
+            <div id="contactSuccess" class="contact-success" hidden>
+              <div class="success-icon">✓</div>
+              <h3 data-i18n="contact.success.title">Message Delivered</h3>
+              <p data-i18n="contact.success.desc">
+                Thank you for reaching out. Your message has been sent to iletisim@yanmazstudio.com and we will respond shortly.
+              </p>
+              <button type="button" class="btn btn-secondary" id="resetFormBtn" data-i18n="contact.success.newBtn">Send Another Message</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-copy">© 2026 Yanmaz Studio</span>
+        <div class="footer-nav">
+          <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="privacy-policy.html#data-deletion" data-i18n="footer.deletion">Data Deletion</a>
+          <a href="support.html" data-i18n="footer.support">Help Center</a>
+        </div>
+      </div>
+
+      <!-- Social & Store Links -->
+      <div class="footer-socials" aria-label="Official Channels & Stores">
+        <!-- Instagram (@speaktreklearn) -->
+        <a href="https://instagram.com/speaktreklearn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram @speaktreklearn" title="Instagram (@speaktreklearn)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+
+        <!-- Direct Email -->
+        <a href="mailto:iletisim@yanmazstudio.com" class="social-btn" aria-label="Email Yanmaz Studio" title="iletisim@yanmazstudio.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+
+        <!-- GOOGLE PLAY STORE LİNKİ: Mağaza açılınca href="#" yerine geliştirici sayfanı yaz -->
+        <a href="#" class="social-btn store-placeholder" aria-label="Google Play Developer Page" title="Google Play (Coming Soon)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.46-1.27V3.084c0-.49.176-.937.46-1.27zm11.243 11.246l2.796 2.796-11.27 6.425 8.474-9.221zm3.896-2.22l2.49 1.42c.71.405.71 1.075 0 1.48l-2.49 1.42-3.035-3.035 3.035-1.285zM6.379 1.719l11.27 6.425-2.796 2.796-8.474-9.221z"/></svg>
+        </a>
+
+        <!-- APP STORE LİNKİ: Mağaza açılınca href="#" yerine geliştirici sayfanı yaz -->
+        <a href="#" class="social-btn store-placeholder" aria-label="Apple App Store Developer Page" title="App Store (Coming Soon)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll-to-Top Progress Button -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
+    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
+      <circle class="progress-ring-bg" cx="24" cy="24" r="21" stroke-width="2.5" fill="none" />
+      <circle class="progress-ring-fill" id="progressCircle" cx="24" cy="24" r="21" stroke-width="2.5" fill="none" />
+    </svg>
+    <svg class="arrow-up" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <!-- External Free Libraries: Three.js + GSAP ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Studio Scripts -->
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/three-scene.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
