@@ -149,16 +149,15 @@ if (container) {
   sunSprite.position.set(isMobile ? 1.55 : 3.35, isMobile ? 1.55 : 1.85, -1.1);
   scene.add(sunSprite);
 
-  // Dış Konum Grubu (Ekranın sağ ortasında sabit durur)
+  // Ekran Konum Grubu (Sağ ortada sabit durur)
   const screenAnchor = new THREE.Group();
   screenAnchor.position.set(isMobile ? 0 : 1.65, isMobile ? 0.45 : 0.0, 0);
   scene.add(screenAnchor);
 
-  // Dönme Grubu (Sadece kendi merkezi etrafında döner, yörünge çizmez)
+  // Kendi Merkezi Etrafında Dönen Grup
   const spinPivot = new THREE.Group();
   screenAnchor.add(spinPivot);
 
-  let glbMixer = null;
   const emissiveMaterials = [];
 
   function updateModelTheme(isDark) {
@@ -168,14 +167,13 @@ if (container) {
     });
   }
 
-  // Eksik renk dokusunu bağlamak için 2K NASA haritası
   const texLoader = new THREE.TextureLoader();
   texLoader.setCrossOrigin('anonymous');
   const dayColorMap = texLoader.load(
     'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r170/examples/textures/planets/earth_atmos_2048.jpg'
   );
   dayColorMap.colorSpace = THREE.SRGBColorSpace;
-  dayColorMap.flipY = false; // glTF UV koordinat yönüyle tam hizalı olması için şart
+  dayColorMap.flipY = false;
   dayColorMap.anisotropy = renderer.capabilities.getMaxAnisotropy();
 
   const gltfLoader = new GLTFLoader();
@@ -183,37 +181,47 @@ if (container) {
     const glbModel = gltf.scene;
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
+    // Model içindeki tüm alt düğümlerin ofsetlerini sıfırla ve materyalleri ayarla
     glbModel.traverse((child) => {
-      if (child.isMesh && child.material) {
-        const mats = Array.isArray(child.material) ? child.material : [child.material];
-        mats.forEach((m) => {
-          // Sketchfab glTF aktarımında silinen renk haritasını (map) materyale bağla
-          if (!m.map && !m.transparent) {
-            m.map = dayColorMap;
-          } else if (m.map) {
-            m.map.anisotropy = maxAniso;
-            m.map.colorSpace = THREE.SRGBColorSpace;
+      if (child.isMesh) {
+        child.geometry.computeBoundingSphere();
+        if (child.geometry.boundingSphere) {
+          const offset = child.geometry.boundingSphere.center;
+          if (offset.lengthSq() > 0.0001) {
+            child.geometry.translate(-offset.x, -offset.y, -offset.z);
           }
+        }
+        child.position.set(0, 0, 0);
 
-          m.color.setHex(0xffffff);
-          if (typeof m.metalness === 'number') m.metalness = 0.06;
-          if (typeof m.roughness === 'number') m.roughness = 0.75;
-
-          // Modelin kendi gece şehir ışıklarını (emissiveMap) koru ve güçlendir
-          if (m.emissiveMap) {
-            m.emissiveMap.anisotropy = maxAniso;
-            m.emissiveMap.colorSpace = THREE.SRGBColorSpace;
-            if (m.emissive.getHex() === 0x000000) {
-              m.emissive.setHex(0xffcf70);
+        if (child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            if (!m.map && !m.transparent) {
+              m.map = dayColorMap;
+            } else if (m.map) {
+              m.map.anisotropy = maxAniso;
+              m.map.colorSpace = THREE.SRGBColorSpace;
             }
-            emissiveMaterials.push(m);
-          }
-          m.needsUpdate = true;
-        });
+
+            m.color.setHex(0xffffff);
+            if (typeof m.metalness === 'number') m.metalness = 0.06;
+            if (typeof m.roughness === 'number') m.roughness = 0.75;
+
+            if (m.emissiveMap) {
+              m.emissiveMap.anisotropy = maxAniso;
+              m.emissiveMap.colorSpace = THREE.SRGBColorSpace;
+              if (m.emissive.getHex() === 0x000000) {
+                m.emissive.setHex(0xffcf70);
+              }
+              emissiveMaterials.push(m);
+            }
+            m.needsUpdate = true;
+          });
+        }
       }
     });
 
-    // Modeli önce sahneye ekleyip dünya matrisini güncelle ve gerçek geometrik merkezini sıfırla
+    // Gerçek geometrik merkezi hesapla ve (0, 0, 0) noktasına kilitle
     glbModel.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(glbModel);
     const size = box.getSize(new THREE.Vector3());
@@ -221,26 +229,17 @@ if (container) {
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
     const scale = (isMobile ? 2.25 : 2.95) / maxDim;
 
-    // Ölçeklenmiş konteyner içine koyup merkez kaymasını tam sıfırla
+    glbModel.position.set(-center.x, -center.y, -center.z);
+
     const normalizedHolder = new THREE.Group();
     normalizedHolder.scale.setScalar(scale);
-    glbModel.position.set(-center.x, -center.y, -center.z);
     normalizedHolder.add(glbModel);
     spinPivot.add(normalizedHolder);
 
     updateModelTheme(currentTheme === 'dark');
-
-    if (gltf.animations && gltf.animations.length > 0) {
-      glbMixer = new THREE.AnimationMixer(glbModel);
-      gltf.animations.forEach((clip) => {
-        const action = glbMixer.clipAction(clip);
-        action.timeScale = 0.35;
-        action.play();
-      });
-    }
   });
 
-  // Tema Değişimi (Koyu Mod <-> Gündüz Modu)
+  // Tema Değişimi
   window.addEventListener('ys-theme-change', (e) => {
     currentTheme = e.detail?.theme || 'dark';
     const isDark = currentTheme === 'dark';
@@ -258,13 +257,18 @@ if (container) {
     updateModelTheme(isDark);
   });
 
-  // Yalnızca Tıklayıp Sürükleyince Kendi Ekseni Etrafında Döndürme
+  // Yalnızca Tıklayıp Sürükleyince Tam Kendi Merkezi Etrafında Döndürme
   let isDragging = false;
   let prevPointerX = 0;
   let prevPointerY = 0;
-  let dragRotY = 0;
-  let dragRotX = 0;
   let scrollProgress = 0;
+
+  // Quaternion tabanlı dönüş: Dünya hangi açıda olursa olsun daima kendi merkezinde döner
+  const rotQuaternion = new THREE.Quaternion();
+  const deltaQuatY = new THREE.Quaternion();
+  const deltaQuatX = new THREE.Quaternion();
+  const axisY = new THREE.Vector3(0, 1, 0);
+  const axisX = new THREE.Vector3(1, 0, 0);
 
   window.addEventListener('pointerdown', (e) => {
     if (e.target.closest('a, button, input, textarea, select, summary, label')) return;
@@ -280,8 +284,12 @@ if (container) {
     prevPointerX = e.clientX;
     prevPointerY = e.clientY;
 
-    dragRotY += deltaX * 0.006;
-    dragRotX = Math.max(-0.65, Math.min(0.65, dragRotX + deltaY * 0.005));
+    deltaQuatY.setFromAxisAngle(axisY, deltaX * 0.006);
+    deltaQuatX.setFromAxisAngle(axisX, deltaY * 0.006);
+
+    rotQuaternion.premultiply(deltaQuatY);
+    rotQuaternion.premultiply(deltaQuatX);
+    rotQuaternion.normalize();
   }, { passive: true });
 
   window.addEventListener('pointerup', () => {
@@ -302,7 +310,6 @@ if (container) {
   });
 
   let lastTime = performance.now();
-  let autoSpinY = 0;
 
   function animate(now) {
     requestAnimationFrame(animate);
@@ -310,13 +317,12 @@ if (container) {
     lastTime = now;
 
     if (!isDragging) {
-      autoSpinY += dt * 0.08;
-      if (glbMixer) glbMixer.update(dt);
+      deltaQuatY.setFromAxisAngle(axisY, dt * 0.08);
+      rotQuaternion.premultiply(deltaQuatY);
+      rotQuaternion.normalize();
     }
 
-    // Yalnızca kendi merkezi (spinPivot) etrafında döner
-    spinPivot.rotation.y = autoSpinY + dragRotY;
-    spinPivot.rotation.x = dragRotX;
+    spinPivot.quaternion.copy(rotQuaternion);
 
     fineStars.points.rotation.y += dt * 0.006;
     brightStars.points.rotation.y += dt * 0.009;
