@@ -1,0 +1,14 @@
+/* Gizlilik ve Destek sayfalari: ana sayfanin sicak editoryal paleti (eski mavi/koyu temanin ustune yazar) */
+:root, [data-theme="light"], [data-theme="dark"] {
+  --blue-deep: #c4623a; --navy: #1c1b19; --blue-compass: #c4623a; --blue-light: #e9c8b7;
+  --grad-start: #c4623a; --grad-mid: #b9765a; --grad-end: #6e7a5a;
+  --bg-main: #f3eee6; --bg-subtle: #ece5da; --bg-card: rgba(255, 252, 247, 0.85); --bg-header: rgba(243, 238, 230, 0.88);
+  --grid-line: transparent; --brand-title-color: #1c1b19; --ink-heading: #1c1b19; --ink-primary: #1c1b19;
+  --ink-secondary: #5f594f; --ink-muted: #7a7368; --border-subtle: #ddd3c4; --glow-color: rgba(196, 98, 58, 0.12);
+  --shadow-card: 0 18px 40px -24px rgba(28, 27, 25, 0.3); --success-color: #6e7a5a;
+  --font-heading: 'Fraunces', Georgia, serif;
+}
+.bg-grid-overlay { display: none !important; }
+.theme-toggle { display: none !important; }
+h1, h2, h3 { letter-spacing: -0.015em; font-weight: 600; }
+.brand-text { font-family: 'Fraunces', Georgia, serif; letter-spacing: 0; font-weight: 600; }
