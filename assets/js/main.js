@@ -204,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
           signal: kesici.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, topic, message, website: '', elapsed_seconds: Math.round((Date.now() - formAcilis) / 1000) })
+          body: JSON.stringify({ name, email, topic, message, website: '', lang: getLang(), elapsed_seconds: Math.round((Date.now() - formAcilis) / 1000) })
         });
         clearTimeout(zamanAsimi);
         const data = await res.json().catch(() => ({}));
