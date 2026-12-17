@@ -214,6 +214,13 @@ export function applyLanguage(lang) {
     const metin = (ek && ek[key]) || (DICT[activeLang] && DICT[activeLang][key]);
     if (metin) el.textContent = metin;
   });
+  // Yer tutucu metinler (placeholder) icin data-i18n-ph
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-ph');
+    const ek = window.YS_EK_SOZLUK && window.YS_EK_SOZLUK[activeLang];
+    const metin = (ek && ek[key]) || (DICT[activeLang] && DICT[activeLang][key]);
+    if (metin) el.setAttribute('placeholder', metin);
+  });
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.getAttribute('data-lang') === activeLang);
