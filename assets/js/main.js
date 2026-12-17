@@ -197,11 +197,16 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.textContent = isTr ? 'Gönderiliyor…' : 'Sending…';
 
       try {
+        // 15 sn icinde cevap gelmezse istegi kes, kullanici beklemede kalmasin.
+        const kesici = new AbortController();
+        const zamanAsimi = setTimeout(() => kesici.abort(), 15000);
         const res = await fetch(ILETISIM_API, {
+          signal: kesici.signal,
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, topic, message, website: '', elapsed_seconds: Math.round((Date.now() - formAcilis) / 1000) })
         });
+        clearTimeout(zamanAsimi);
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.ok !== true) throw new Error('Failed');
 
@@ -211,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (charCount) charCount.textContent = '0';
       } catch {
         feedback.textContent = isTr
-          ? 'Mesaj şu an gönderilemedi. E-posta uygulaman mesajınla açılıyor.'
+          ? 'Mesaj şu an gönderilemedi. E-posta uygulamanız mesajınızla açılıyor.'
           : 'The message could not be sent right now. Opening your email app with your message.';
         feedback.classList.add('error');
         setTimeout(() => {
