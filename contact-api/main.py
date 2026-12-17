@@ -130,24 +130,24 @@ def send_smtp_email(name: str, sender_email: str, topic: str, message: str, clie
         f"{message}\n"
     )
 
-    # Renkler sitedekiyle ayni: krem #f3eee6, murekkep #1c1b19, terra #c4623a, pudra #e9c8b7
-    label = "padding: 6px 0; width: 110px; color: #8a8276; font-size: 13px; vertical-align: top;"
-    value = "padding: 6px 0; color: #1c1b19; font-size: 15px;"
+    # Renkler sitedekiyle ayni: acik zemin #f5f8fd, lacivert #0b1a3a, mavi #005eff, acik mavi #8db8ff
+    label = "padding: 6px 0; width: 110px; color: #64748b; font-size: 13px; vertical-align: top;"
+    value = "padding: 6px 0; color: #0b1a3a; font-size: 15px;"
     html_body = f"""
-    <div style="margin: 0; padding: 24px 12px; background: #f3eee6;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e4ddd2; border-radius: 16px; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+    <div style="margin: 0; padding: 24px 12px; background: #f5f8fd;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #dce5f2; border-radius: 16px; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <tr>
-          <td style="background: #1c1b19; padding: 22px 28px;">
-            <div style="font-family: Georgia, 'Times New Roman', serif; font-size: 20px; color: #f3eee6;">Yanmaz <em>Studio</em></div>
-            <div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #e9c8b7;">İletişim formu</div>
+          <td style="background: #0b1a3a; padding: 22px 28px;">
+            <div style="font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-size: 20px; font-weight: 700; color: #ffffff;">Yanmaz <span style="color: #8db8ff;">Studio</span></div>
+            <div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8db8ff;">İletişim formu</div>
           </td>
         </tr>
         <tr>
           <td style="padding: 26px 28px 8px;">
-            <div style="display: inline-block; padding: 5px 12px; border-radius: 99px; background: #f6e3da; color: #c4623a; font-size: 12px; font-weight: 600;">{safe_topic}</div>
-            <h1 style="margin: 14px 0 18px; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #1c1b19;">{safe_name}</h1>
-            <table role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-top: 1px solid #eee8de;">
-              <tr><td style="{label}">E-posta</td><td style="{value}"><a href="mailto:{safe_email}" style="color: #c4623a;">{safe_email}</a></td></tr>
+            <div style="display: inline-block; padding: 5px 12px; border-radius: 99px; background: #e6efff; color: #005eff; font-size: 12px; font-weight: 600;">{safe_topic}</div>
+            <h1 style="margin: 14px 0 18px; font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #0b1a3a;">{safe_name}</h1>
+            <table role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-top: 1px solid #e3eaf5;">
+              <tr><td style="{label}">E-posta</td><td style="{value}"><a href="mailto:{safe_email}" style="color: #005eff;">{safe_email}</a></td></tr>
               <tr><td style="{label}">Site dili</td><td style="{value}">{lang_label}</td></tr>
               <tr><td style="{label}">Tarih</td><td style="{value}">{sent_at}</td></tr>
             </table>
@@ -155,16 +155,16 @@ def send_smtp_email(name: str, sender_email: str, topic: str, message: str, clie
         </tr>
         <tr>
           <td style="padding: 12px 28px 8px;">
-            <div style="padding: 18px 20px; background: #f8f5f0; border-left: 3px solid #c4623a; border-radius: 8px; font-size: 15px; line-height: 1.65; color: #1c1b19;">{safe_message}</div>
+            <div style="padding: 18px 20px; background: #f4f7fc; border-left: 3px solid #005eff; border-radius: 8px; font-size: 15px; line-height: 1.65; color: #0b1a3a;">{safe_message}</div>
           </td>
         </tr>
         <tr>
           <td style="padding: 18px 28px 26px;">
-            <a href="{reply_href}" style="display: inline-block; padding: 12px 22px; border-radius: 99px; background: #1c1b19; color: #f3eee6; font-size: 14px; font-weight: 600; text-decoration: none;">Yanıtla</a>
+            <a href="{reply_href}" style="display: inline-block; padding: 12px 22px; border-radius: 99px; background: #0b1a3a; color: #f5f8fd; font-size: 14px; font-weight: 600; text-decoration: none;">Yanıtla</a>
           </td>
         </tr>
         <tr>
-          <td style="padding: 14px 28px; background: #f8f5f0; border-top: 1px solid #eee8de; font-size: 11px; color: #a39b8f;">yanmazstudio.com iletişim formundan gönderildi · IP {html.escape(client_ip)}</td>
+          <td style="padding: 14px 28px; background: #f4f7fc; border-top: 1px solid #e3eaf5; font-size: 11px; color: #94a3b8;">yanmazstudio.com iletişim formundan gönderildi · IP {html.escape(client_ip)}</td>
         </tr>
       </table>
     </div>
