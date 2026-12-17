@@ -5,16 +5,18 @@ const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Mobil menu
 const menu = document.getElementById('menu');
 const menuAc = document.getElementById('menuAc');
-menuAc?.addEventListener('click', () => {
-  const acik = menu.classList.toggle('acik');
+const ustCubuk = document.querySelector('.ust');
+// Ust cubuktaki bulaniklik (backdrop-filter) tam ekran menuyu cubugun icine hapsediyordu;
+// menu acikken cubuga 'menu-acik' sinifi verilip bulaniklik kapatiliyor.
+const menuAyarla = (acik) => {
+  menu.classList.toggle('acik', acik);
+  ustCubuk?.classList.toggle('menu-acik', acik);
   menuAc.setAttribute('aria-expanded', String(acik));
   document.body.style.overflow = acik ? 'hidden' : '';
-});
-menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-  menu.classList.remove('acik');
-  menuAc.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
-}));
+};
+menuAc?.addEventListener('click', () => menuAyarla(!menu.classList.contains('acik')));
+menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menuAyarla(false)));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu?.classList.contains('acik')) menuAyarla(false); });
 
 // Belirme
 const belirler = document.querySelectorAll('.bolum-baslik, .urun-bilgi, .ilke, .iletisim-sol, .iletisim-form-kutu');

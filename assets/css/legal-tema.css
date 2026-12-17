@@ -1,14 +1,22 @@
-/* Gizlilik ve Destek sayfalari: ana sayfayla ayni marka paleti (beyaz, mavi, lacivert; basliklar Sora) */
-:root, [data-theme="light"], [data-theme="dark"] {
+/* Gizlilik ve Destek sayfalari: ana sayfayla ayni marka paleti (beyaz, mavi, lacivert; Geist; koyu tema destekli) */
+:root, [data-theme="light"] {
   --blue-deep: #004aad; --navy: #1d3f8f; --blue-compass: #005eff; --blue-light: #c5ddff;
   --grad-start: #4895df; --grad-mid: #005eff; --grad-end: #1d3f8f;
   --bg-main: #f5f8fd; --bg-subtle: #eaf1fb; --bg-card: rgba(255, 255, 255, 0.9); --bg-header: rgba(245, 248, 253, 0.88);
   --grid-line: transparent; --brand-title-color: #0b1a3a; --ink-heading: #0b1a3a; --ink-primary: #0b1a3a;
   --ink-secondary: #475569; --ink-muted: #64748b; --border-subtle: #dce5f2; --glow-color: rgba(0, 94, 255, 0.12);
   --shadow-card: 0 18px 40px -24px rgba(11, 26, 58, 0.3); --success-color: #068b2f;
-  --font-heading: 'Sora', 'Segoe UI', sans-serif;
+  --font-heading: 'Geist', 'Segoe UI', sans-serif;
 }
 .bg-grid-overlay { display: none !important; }
-.theme-toggle { display: none !important; }
 h1, h2, h3 { letter-spacing: -0.015em; font-weight: 600; }
-.brand-text { font-family: 'Sora', 'Segoe UI', sans-serif; letter-spacing: -0.01em; font-weight: 700; }
+.brand-text { font-family: 'Geist', 'Segoe UI', sans-serif; letter-spacing: -0.01em; font-weight: 700; }
+[data-theme="dark"] {
+  --blue-deep: #8db8ff; --navy: #c5ddff; --blue-compass: #4d8dff; --blue-light: #1d3f8f;
+  --grad-start: #4895df; --grad-mid: #4d8dff; --grad-end: #8db8ff;
+  --bg-main: #070b14; --bg-subtle: #0d1424; --bg-card: rgba(13, 20, 36, 0.85); --bg-header: rgba(7, 11, 20, 0.86);
+  --grid-line: transparent; --brand-title-color: #e6edf8; --ink-heading: #f1f5f9; --ink-primary: #e2e8f0;
+  --ink-secondary: #94a3b8; --ink-muted: #64748b; --border-subtle: rgba(197, 221, 255, 0.14); --glow-color: rgba(77, 141, 255, 0.2);
+  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.45); --success-color: #34d399;
+  --font-heading: 'Geist', 'Segoe UI', sans-serif;
+}

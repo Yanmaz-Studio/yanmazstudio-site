@@ -136,9 +136,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
       progressCircle.style.strokeDashoffset = String(circumference - progress * circumference);
       scrollTopBtn.classList.toggle('visible', scrollTop > 220);
+      // Koyu bolumlerin (iletisim, footer) ustune gelince dugme acik renge doner
+      const r = scrollTopBtn.getBoundingClientRect();
+      const orta = r.top + r.height / 2;
+      const koyuda = [...document.querySelectorAll('.iletisim, .alt, .serit')].some((b) => {
+        const k = b.getBoundingClientRect();
+        return orta >= k.top && orta <= k.bottom;
+      });
+      scrollTopBtn.classList.toggle('koyuda', koyuda);
     };
 
     window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll);
     updateScroll();
 
     scrollTopBtn.addEventListener('click', () => {

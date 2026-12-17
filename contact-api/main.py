@@ -133,19 +133,21 @@ def send_smtp_email(name: str, sender_email: str, topic: str, message: str, clie
     # Renkler sitedekiyle ayni: acik zemin #f5f8fd, lacivert #0b1a3a, mavi #005eff, acik mavi #8db8ff
     label = "padding: 6px 0; width: 110px; color: #64748b; font-size: 13px; vertical-align: top;"
     value = "padding: 6px 0; color: #0b1a3a; font-size: 15px;"
+    # Geist: destekleyen e-posta programlarinda (Apple Mail vb.) yuklenir, digerlerinde Segoe UI / Arial
     html_body = f"""
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
     <div style="margin: 0; padding: 24px 12px; background: #f5f8fd;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #dce5f2; border-radius: 16px; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #dce5f2; border-radius: 16px; overflow: hidden; font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <tr>
           <td style="background: #0b1a3a; padding: 22px 28px;">
-            <div style="font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-size: 20px; font-weight: 700; color: #ffffff;">Yanmaz <span style="color: #8db8ff;">Studio</span></div>
-            <div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8db8ff;">İletişim formu</div>
+            <div style="font-family: 'Geist', 'Segoe UI', Roboto, Arial, sans-serif; font-size: 20px; font-weight: 700; color: #ffffff;">Yanmaz <span style="color: #8db8ff;">Studio</span></div>
+            <div style="margin-top: 4px; font-family: 'Geist Mono', Consolas, 'Courier New', monospace; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #8db8ff;">İletişim formu</div>
           </td>
         </tr>
         <tr>
           <td style="padding: 26px 28px 8px;">
             <div style="display: inline-block; padding: 5px 12px; border-radius: 99px; background: #e6efff; color: #005eff; font-size: 12px; font-weight: 600;">{safe_topic}</div>
-            <h1 style="margin: 14px 0 18px; font-family: 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #0b1a3a;">{safe_name}</h1>
+            <h1 style="margin: 14px 0 18px; font-family: 'Geist', 'Segoe UI', Roboto, Arial, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; color: #0b1a3a;">{safe_name}</h1>
             <table role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-top: 1px solid #e3eaf5;">
               <tr><td style="{label}">E-posta</td><td style="{value}"><a href="mailto:{safe_email}" style="color: #005eff;">{safe_email}</a></td></tr>
               <tr><td style="{label}">Site dili</td><td style="{value}">{lang_label}</td></tr>
