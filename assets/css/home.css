@@ -300,11 +300,10 @@ a.sosyal-btn:hover { background: var(--krem); color: var(--murekkep); border-col
   --zeytin: #8db8ff;
   --tas: #3d5f9e;
 }
-[data-theme="dark"] .iletisim, [data-theme="dark"] .alt, [data-theme="dark"] .serit, [data-theme="dark"] .yukari {
+[data-theme="dark"] .iletisim, [data-theme="dark"] .alt, [data-theme="dark"] .serit {
   --krem: #f5f8fd; --murekkep: #0d1424; --terra: #4d8dff;
 }
 [data-theme="dark"] .iletisim, [data-theme="dark"] .alt { border-top: 1px solid rgba(255,255,255,.07); }
-[data-theme="dark"] .yukari { box-shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); }
 [data-theme="dark"] .ust.dolu { background: rgba(7,11,20,.86); box-shadow: 0 1px 0 rgba(255,255,255,.07); }
 [data-theme="dark"] .giris { background: radial-gradient(70% 60% at 75% 40%, rgba(0,94,255,.18) 0%, transparent 70%), radial-gradient(50% 50% at 15% 85%, rgba(29,63,143,.22) 0%, transparent 70%); }
 [data-theme="dark"] .dil, [data-theme="dark"] .tema-btn, [data-theme="dark"] .serit-ok { border-color: rgba(230,237,248,.2); }
@@ -313,6 +312,23 @@ a.sosyal-btn:hover { background: var(--krem); color: var(--murekkep); border-col
 [data-theme="dark"] .ilke { border-color: rgba(230,237,248,.1); }
 [data-theme="dark"] .urun-kart { background: #0d1424; box-shadow: 0 30px 60px -30px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.06); }
 [data-theme="dark"] .telefon-ekran { background: #0d1424; }
+.tema-btn { flex: none; }
 @media (max-width: 820px) {
-  .tema-btn { width: 34px; height: 34px; }
+  .ust { gap: 10px; }
+  .marka { flex: none; gap: 8px; }
+  .marka-ad { font-size: 17px; letter-spacing: -.02em; }
+  .tema-btn { width: 34px; height: 34px; margin-left: auto; }
+  .dil, .menu-ac { flex: none; }
 }
+
+/* Menu acikken ust cubugun bulanikligi kapali (tam ekran menu bozulmasin) */
+.ust.menu-acik, [data-theme="dark"] .ust.menu-acik { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Yukari dugmesi: koyu zeminde (iletisim, footer, koyu tema) beyaz olur, kaybolmaz */
+.yukari { overflow: hidden; transition: opacity .3s, transform .3s, background .25s, color .25s, box-shadow .25s; }
+.yukari-halka { position: absolute; inset: 0; }
+.yukari.koyuda, [data-theme="dark"] .yukari { background: #ffffff; color: #0b1a3a; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.yukari.koyuda .halka-zemin, [data-theme="dark"] .yukari .halka-zemin { stroke: rgba(11,26,58,.12); }
+.yukari.koyuda .halka-dolu, [data-theme="dark"] .yukari .halka-dolu { stroke: #005eff; }
+.yukari.koyuda:hover, [data-theme="dark"] .yukari:hover { background: #005eff; color: #ffffff; }
+.yukari.koyuda:hover .halka-dolu, [data-theme="dark"] .yukari:hover .halka-dolu { stroke: #ffffff; }
