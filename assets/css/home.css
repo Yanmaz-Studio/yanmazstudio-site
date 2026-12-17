@@ -201,6 +201,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .ilkeler { grid-template-columns: 1fr; }
   .ilke, .ilke + .ilke { padding: 26px 0; border-right: 0; border-bottom: 1px solid rgba(28,27,25,.12); }
   .iletisim { grid-template-columns: 1fr; }
+  .posta { font-size: 18px; }
   .alt-menu { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
