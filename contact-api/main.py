@@ -6,6 +6,7 @@ from urllib.parse import quote
 import html
 import smtplib
 from email.mime.text import MIMEText
+from email.utils import formatdate, make_msgid
 from email.mime.multipart import MIMEMultipart
 from collections import deque
 from typing import Deque, Dict
@@ -119,6 +120,9 @@ def send_smtp_email(name: str, sender_email: str, topic: str, message: str, clie
     msg["From"] = f"Yanmaz Studio Web <{smtp_user}>"
     msg["To"] = recipient
     msg["Reply-To"] = sender_email
+    # Date ve Message-ID eksikligi spam filtrelerinde puan dusuruyordu
+    msg["Date"] = formatdate(localtime=False)
+    msg["Message-ID"] = make_msgid(domain="yanmazstudio.com")
 
     plain_body = (
         f"Konu: {topic_tr}\n"
@@ -133,9 +137,11 @@ def send_smtp_email(name: str, sender_email: str, topic: str, message: str, clie
     # Renkler sitedekiyle ayni: acik zemin #f5f8fd, lacivert #0b1a3a, mavi #005eff, acik mavi #8db8ff
     label = "padding: 6px 0; width: 110px; color: #64748b; font-size: 13px; vertical-align: top;"
     value = "padding: 6px 0; color: #0b1a3a; font-size: 15px;"
-    # Geist: destekleyen e-posta programlarinda (Apple Mail vb.) yuklenir, digerlerinde Segoe UI / Arial
-    html_body = f"""
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+    # Tam HTML belgesi; dis kaynak (font baglantisi) yok, spam filtresi bunu sevmiyor.
+    # Geist yuklu cihazlarda kullanilir, digerlerinde Segoe UI / Arial.
+    html_body = f"""<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Yanmaz Studio iletisim formu</title></head>
+<body style="margin: 0; padding: 0;">
     <div style="margin: 0; padding: 24px 12px; background: #f5f8fd;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #dce5f2; border-radius: 16px; overflow: hidden; font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
         <tr>
@@ -170,7 +176,8 @@ def send_smtp_email(name: str, sender_email: str, topic: str, message: str, clie
         </tr>
       </table>
     </div>
-    """
+</body></html>
+"""
 
     msg.attach(MIMEText(plain_body, "plain", "utf-8"))
     msg.attach(MIMEText(html_body, "html", "utf-8"))
