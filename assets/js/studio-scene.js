@@ -33,23 +33,23 @@ if (kap && webglVar()) {
   sahne.environmentIntensity = 0.9;
 
   const kamera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  const gunes = new THREE.DirectionalLight(0xfff1e0, 2.2);
+  const gunes = new THREE.DirectionalLight(0xf2f6ff, 2.2);
   gunes.position.set(4, 6, 5);
   gunes.castShadow = true;
   gunes.shadow.mapSize.set(1024, 1024);
   gunes.shadow.radius = 6;
   gunes.shadow.camera.left = -6; gunes.shadow.camera.right = 6; gunes.shadow.camera.top = 6; gunes.shadow.camera.bottom = -6;
-  sahne.add(gunes, new THREE.AmbientLight(0xfff4ea, 0.25));
+  sahne.add(gunes, new THREE.AmbientLight(0xeef4ff, 0.25));
 
   const grup = new THREE.Group();
   sahne.add(grup);
 
-  // Malzemeler: moda paleti (terrakota, pudra, zeytin, piring, buzlu cam)
-  const seramik = new THREE.MeshPhysicalMaterial({ color: 0xc4623a, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4 });
-  const pudra = new THREE.MeshPhysicalMaterial({ color: 0xe9c8b7, roughness: 0.62, sheen: 1, sheenColor: 0xffffff, sheenRoughness: 0.6 });
-  const kil = new THREE.MeshStandardMaterial({ color: 0x6e7a5a, roughness: 0.9 });
-  const piring = new THREE.MeshPhysicalMaterial({ color: 0xc9a26b, metalness: 1, roughness: 0.28 });
-  const cam = new THREE.MeshPhysicalMaterial({ color: 0xb9ccd6, transmission: 0.92, thickness: 1.2, roughness: 0.22, ior: 1.45, clearcoat: 1, attenuationColor: 0x8fa3b5, attenuationDistance: 1.4 });
+  // Malzemeler: marka paleti (mavi, acik mavi, lacivert, gumus, buzlu cam)
+  const seramik = new THREE.MeshPhysicalMaterial({ color: 0x005eff, roughness: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4 });
+  const pudra = new THREE.MeshPhysicalMaterial({ color: 0xc5ddff, roughness: 0.62, sheen: 1, sheenColor: 0xffffff, sheenRoughness: 0.6 });
+  const kil = new THREE.MeshStandardMaterial({ color: 0x1d3f8f, roughness: 0.9 });
+  const piring = new THREE.MeshPhysicalMaterial({ color: 0xc8d3e6, metalness: 1, roughness: 0.28 });
+  const cam = new THREE.MeshPhysicalMaterial({ color: 0xcfe2ff, transmission: 0.92, thickness: 1.2, roughness: 0.22, ior: 1.45, clearcoat: 1, attenuationColor: 0x8fa3b5, attenuationDistance: 1.4 });
 
   const nesneler = [];
   const ekle = (geo, mat, x, y, z, s, hiz) => {
