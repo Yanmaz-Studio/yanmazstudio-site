@@ -75,9 +75,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const topicInput = document.getElementById('topicInput');
   if (topicPills && topicInput) {
     topicPills.querySelectorAll('.pill-btn').forEach((pill) => {
+      pill.setAttribute('role', 'radio');
+      pill.setAttribute('aria-checked', String(pill.classList.contains('active')));
       pill.addEventListener('click', () => {
-        topicPills.querySelectorAll('.pill-btn').forEach((p) => p.classList.remove('active'));
+        topicPills.querySelectorAll('.pill-btn').forEach((p) => { p.classList.remove('active'); p.setAttribute('aria-checked', 'false'); });
         pill.classList.add('active');
+        pill.setAttribute('aria-checked', 'true');
         topicInput.value = pill.getAttribute('data-topic') || 'SpeakTrek Learn';
       });
     });
@@ -86,10 +89,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyBtn = document.getElementById('copyEmailBtn');
   if (copyBtn) {
     copyBtn.addEventListener('click', async () => {
-      await navigator.clipboard.writeText('iletisim@yanmazstudio.com');
       const span = copyBtn.querySelector('span');
       const old = span.textContent;
-      span.textContent = getLang() === 'tr' ? 'Kopyalandı' : 'Copied';
+      const tr = getLang() === 'tr';
+      try {
+        await navigator.clipboard.writeText('iletisim@yanmazstudio.com');
+        span.textContent = tr ? 'Kopyalandı' : 'Copied';
+      } catch {
+        span.textContent = tr ? 'Kopyalanamadı' : 'Could not copy';
+      }
       setTimeout(() => { span.textContent = old; }, 2000);
     });
   }
@@ -154,6 +162,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (form) {
+    form.addEventListener('input', () => {
+      if (feedback.classList.contains('error')) { feedback.textContent = ''; feedback.className = 'form-feedback'; }
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       feedback.textContent = '';
@@ -168,7 +179,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = messageInput.value.trim();
       const isTr = getLang() === 'tr';
 
-      if (name.length < 2 || !email.includes('@') || message.length < 15) {
+      const emailOk = document.getElementById('emailInput').checkValidity() && /@[^@\s]+\.[^@\s]+$/.test(email);
+      if (name.length < 2 || !emailOk || message.length < 15) {
         feedback.textContent = isTr
           ? 'Lütfen adınızı, geçerli e-posta adresinizi ve en az 15 karakterlik mesajınızı girin.'
           : 'Please enter your name, a valid email address, and a message of at least 15 characters.';
@@ -177,6 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       submitBtn.disabled = true;
+      const sendLabel = submitBtn.textContent;
+      submitBtn.textContent = isTr ? 'Gönderiliyor…' : 'Sending…';
 
       try {
         const res = await fetch('https://formsubmit.co/ajax/iletisim@yanmazstudio.com', {
@@ -184,16 +198,25 @@ document.addEventListener('DOMContentLoaded', () => {
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ name, email, topic, message, _subject: `[Yanmaz Studio] ${topic}` })
         });
-        if (!res.ok) throw new Error('Failed');
+        const data = await res.json().catch(() => ({}));
+        // FormSubmit hata olunca da 200 donebilir; basari alani "false" ise gonderilmemis say.
+        if (!res.ok || data.success === false || data.success === 'false') throw new Error('Failed');
 
         form.hidden = true;
         successBox.hidden = false;
         form.reset();
         if (charCount) charCount.textContent = '0';
       } catch {
-        window.location.href = `mailto:iletisim@yanmazstudio.com?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(message)}`;
+        feedback.textContent = isTr
+          ? 'Mesaj şu an gönderilemedi. E-posta uygulaman mesajınla açılıyor.'
+          : 'The message could not be sent right now. Opening your email app with your message.';
+        feedback.classList.add('error');
+        setTimeout(() => {
+          window.location.href = `mailto:iletisim@yanmazstudio.com?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(message)}`;
+        }, 1200);
       } finally {
         submitBtn.disabled = false;
+        submitBtn.textContent = sendLabel;
       }
     });
   }

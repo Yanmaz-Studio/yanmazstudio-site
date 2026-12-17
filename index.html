@@ -81,7 +81,11 @@
         <div class="urunler-bas">
           <p class="ust-yazi" data-i18n="h.work.kicker">Selected work</p>
           <h2 class="bolum-baslik" data-i18n="h.work.title">Two worlds, one workshop</h2>
-          <div class="ilerleme" aria-hidden="true"><i id="urunIlerleme"></i></div>
+          <div class="serit-kontrol">
+            <div class="ilerleme" aria-hidden="true"><i id="urunIlerleme"></i></div>
+            <button type="button" class="serit-ok" id="seritGeri" aria-label="Previous" aria-controls="urunSerit"><span aria-hidden="true">←</span></button>
+            <button type="button" class="serit-ok ileri" id="seritIleri" aria-label="Next" aria-controls="urunSerit"><span aria-hidden="true">→</span></button>
+          </div>
         </div>
         <div class="urun-serit" id="urunSerit">
           <article class="urun-kart kart-speaktrek">

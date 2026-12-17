@@ -87,6 +87,13 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .urunler-yapiskan { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 34px; overflow: hidden; padding: 90px 0 40px; }
 .urunler-bas { padding: 0 var(--kenar); display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 30px; }
 .urunler-bas .ust-yazi { grid-column: 1 / -1; margin: 0; }
+.serit-kontrol { display: flex; align-items: center; gap: 10px; }
+.serit-kontrol .ilerleme { margin-right: 8px; }
+.serit-ok { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(28,27,25,.25); background: var(--krem); color: var(--murekkep); font: 500 20px var(--sans); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, border-color .2s, opacity .2s; }
+.serit-ok:hover:not(:disabled) { background: var(--murekkep); color: var(--krem); border-color: var(--murekkep); }
+.serit-ok:disabled { opacity: .35; cursor: default; }
+.serit-ok.ileri.durt span { display: inline-block; animation: okDurt 1.6s ease-in-out infinite; }
+@keyframes okDurt { 0%, 60%, 100% { transform: translateX(0); } 30% { transform: translateX(5px); } }
 .ilerleme { width: 160px; height: 2px; background: rgba(28,27,25,.15); }
 .ilerleme i { display: block; height: 100%; width: 0; background: var(--terra); }
 .urun-serit { display: flex; gap: 28px; padding: 0 var(--kenar); will-change: transform; }
@@ -143,20 +150,24 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .posta { font-family: var(--serif); font-size: clamp(20px, 2.4vw, 30px); text-decoration: none; border-bottom: 1px solid rgba(243,238,230,.4); }
 .kopyala { border: 1px solid rgba(243,238,230,.4); background: none; color: var(--krem); border-radius: 99px; padding: 6px 14px; font: 600 12px var(--sans); cursor: pointer; }
 .kucuk-not { margin-top: 22px; font-size: 13px; color: #8f887d; }
-.form { display: flex; flex-direction: column; gap: 16px; }
+.form { display: flex; flex-direction: column; gap: 18px; padding: clamp(22px, 3vw, 34px); border: 1px solid rgba(243,238,230,.12); border-radius: 24px; background: rgba(243,238,230,.03); }
 .hp-field { position: absolute; left: -9999px; }
-.konu { display: flex; flex-wrap: wrap; gap: 8px; }
-.pill-btn { border: 1px solid rgba(243,238,230,.3); background: none; color: var(--krem); border-radius: 99px; padding: 8px 14px; font: 500 13px var(--sans); cursor: pointer; }
+.konu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; padding-bottom: 20px; border-bottom: 1px solid rgba(243,238,230,.1); }
+.pill-btn { border: 1px solid rgba(243,238,230,.3); background: none; color: var(--krem); border-radius: 99px; padding: 8px 14px; font: 500 13px var(--sans); cursor: pointer; transition: background .2s, border-color .2s; }
+.pill-btn:hover:not(.active) { border-color: rgba(243,238,230,.6); }
 .pill-btn.active { background: var(--krem); color: var(--murekkep); }
-.alan { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #bdb5a9; }
+.alan { display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 500; color: #bdb5a9; }
 .alan > span { display: flex; justify-content: space-between; }
-.alan input, .alan textarea { font: 16px var(--sans); color: var(--krem); background: transparent; border: 0; border-bottom: 1px solid rgba(243,238,230,.3); padding: 10px 0; border-radius: 0; outline: none; resize: vertical; }
-.alan input:focus, .alan textarea:focus { border-bottom-color: var(--pudra); }
-.form .dugme-dolu { background: var(--krem); color: var(--murekkep); border-color: var(--krem); align-self: flex-start; }
+.alan input, .alan textarea { font: 16px var(--sans); color: var(--krem); background: rgba(243,238,230,.06); border: 1px solid rgba(243,238,230,.16); padding: 12px 14px; border-radius: 12px; outline: none; resize: vertical; transition: border-color .2s, background .2s; }
+.alan textarea { min-height: 130px; }
+.alan input:focus, .alan textarea:focus { border-color: var(--pudra); background: rgba(243,238,230,.09); }
+.form .dugme-dolu { background: var(--krem); color: var(--murekkep); border-color: var(--krem); align-self: flex-start; margin-top: 4px; }
+.form .dugme-dolu:disabled { opacity: .6; cursor: wait; }
 .form .dugme-dolu:hover { background: var(--terra); color: var(--krem); border-color: var(--terra); }
 .form-feedback { font-size: 14px; min-height: 1em; }
 .form-feedback.error { color: #f0a58a; }
-.basarili { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.basarili { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; padding: clamp(22px, 3vw, 34px); border: 1px solid rgba(243,238,230,.12); border-radius: 24px; background: rgba(243,238,230,.03); }
+.basarili[hidden], .form[hidden] { display: none; }
 .basarili-isaret { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--zeytin); font-size: 24px; }
 .basarili h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; }
 .basarili .dugme-cizgi { border-color: var(--krem); color: var(--krem); }
@@ -182,6 +193,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .urunler-yapiskan { position: static; height: auto; overflow: visible; padding: 80px 0; }
   .urunler-bas { grid-template-columns: 1fr; }
   .ilerleme { display: none; }
+  .serit-kontrol { justify-content: flex-end; }
+  .serit-ok { width: 44px; height: 44px; }
   .urun-serit { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; scrollbar-width: none; transform: none !important; }
   .urun-serit::-webkit-scrollbar { display: none; }
   .urun-kart { flex-basis: 84vw; grid-template-columns: 1fr; scroll-snap-align: center; }
@@ -191,6 +204,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   .ilkeler { grid-template-columns: 1fr; }
   .ilke, .ilke + .ilke { padding: 26px 0; border-right: 0; border-bottom: 1px solid rgba(28,27,25,.12); }
   .iletisim { grid-template-columns: 1fr; }
+  .posta { font-size: 18px; }
   .alt-menu { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

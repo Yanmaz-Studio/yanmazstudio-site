@@ -77,6 +77,57 @@ window.addEventListener('scroll', () => {
 window.addEventListener('resize', kaydirildi);
 kaydirildi();
 
+// Urun seridi oklari: masaustunde sayfayi kart kart kaydirir, mobilde seridi yatay kaydirir.
+const geriOk = document.getElementById('seritGeri');
+const ileriOk = document.getElementById('seritIleri');
+const kartlar = serit ? serit.querySelectorAll('.urun-kart') : [];
+function seritOrani() {
+  if (!serit) return 0;
+  if (masaustu.matches) {
+    const yol = urunler.offsetHeight - window.innerHeight;
+    return Math.min(1, Math.max(0, -urunler.getBoundingClientRect().top / yol));
+  }
+  const tasma = serit.scrollWidth - serit.clientWidth;
+  return tasma > 0 ? serit.scrollLeft / tasma : 0;
+}
+function oklariGuncelle() {
+  if (!geriOk || !ileriOk) return;
+  const o = seritOrani();
+  geriOk.disabled = o <= 0.01;
+  ileriOk.disabled = o >= 0.99;
+}
+function seritKaydir(yon) {
+  if (!serit || kartlar.length < 2) return;
+  ileriOk?.classList.remove('durt');
+  const adim = 1 / (kartlar.length - 1);
+  if (masaustu.matches) {
+    const hedef = Math.min(1, Math.max(0, (Math.round(seritOrani() / adim) + yon) * adim));
+    const yol = urunler.offsetHeight - window.innerHeight;
+    const top = Math.round(urunler.offsetTop + hedef * yol + 1);
+    window.scrollTo({ top, behavior: azHareket ? 'auto' : 'smooth' });
+    // Yumusak kaydirma bazen yarida kalir: hedefe varilmadiysa dogrudan git.
+    setTimeout(() => { if (Math.abs(window.scrollY - top) > 4) window.scrollTo(0, top); oklariGuncelle(); }, 900);
+  } else {
+    // Ortadaki karti bul, bir yandakini ortala (scroll-snap ile cakismasin diye tam hedefe gidilir).
+    const sr = serit.getBoundingClientRect();
+    const orta = sr.left + sr.width / 2;
+    let simdiki = 0, enYakin = Infinity;
+    kartlar.forEach((k, i) => { const r = k.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - orta); if (d < enYakin) { enYakin = d; simdiki = i; } });
+    const hedefKart = kartlar[Math.min(kartlar.length - 1, Math.max(0, simdiki + yon))];
+    const kr = hedefKart.getBoundingClientRect();
+    const sol = Math.round(Math.min(serit.scrollWidth - serit.clientWidth, Math.max(0, serit.scrollLeft + (kr.left - sr.left) - (sr.width - kr.width) / 2)));
+    serit.scrollTo({ left: sol, behavior: azHareket ? 'auto' : 'smooth' });
+    setTimeout(() => { if (Math.abs(serit.scrollLeft - sol) > 4) serit.scrollLeft = sol; oklariGuncelle(); }, 900);
+  }
+}
+geriOk?.addEventListener('click', () => seritKaydir(-1));
+ileriOk?.addEventListener('click', () => seritKaydir(1));
+if (!azHareket) ileriOk?.classList.add('durt');
+serit?.addEventListener('scroll', () => { ileriOk?.classList.remove('durt'); oklariGuncelle(); }, { passive: true });
+window.addEventListener('scroll', oklariGuncelle, { passive: true });
+window.addEventListener('resize', oklariGuncelle);
+oklariGuncelle();
+
 // SpeakTrek maketi: kelime dongusu
 const kelimeler = [['die Reise', 'EN → DE'], ['el viaje', 'EN → ES'], ['yolculuk', 'EN → TR']];
 const ornek = document.getElementById('ornekKelime');
