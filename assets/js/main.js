@@ -161,6 +161,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Iletisim servisi (contact-api, Coolify). Mesaji Hostinger SMTP ile iletisim@yanmazstudio.com'a yollar.
+  const ILETISIM_API = 'https://form.yanmazstudio.com/api/contact';
+  const formAcilis = Date.now();
+
   if (form) {
     form.addEventListener('input', () => {
       if (feedback.classList.contains('error')) { feedback.textContent = ''; feedback.className = 'form-feedback'; }
@@ -193,14 +197,18 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.textContent = isTr ? 'Gönderiliyor…' : 'Sending…';
 
       try {
-        const res = await fetch('https://formsubmit.co/ajax/iletisim@yanmazstudio.com', {
+        // 15 sn icinde cevap gelmezse istegi kes, kullanici beklemede kalmasin.
+        const kesici = new AbortController();
+        const zamanAsimi = setTimeout(() => kesici.abort(), 15000);
+        const res = await fetch(ILETISIM_API, {
+          signal: kesici.signal,
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, topic, message, _subject: `[Yanmaz Studio] ${topic}` })
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, topic, message, website: '', elapsed_seconds: Math.round((Date.now() - formAcilis) / 1000) })
         });
+        clearTimeout(zamanAsimi);
         const data = await res.json().catch(() => ({}));
-        // FormSubmit hata olunca da 200 donebilir; basari alani "false" ise gonderilmemis say.
-        if (!res.ok || data.success === false || data.success === 'false') throw new Error('Failed');
+        if (!res.ok || data.ok !== true) throw new Error('Failed');
 
         form.hidden = true;
         successBox.hidden = false;
@@ -208,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (charCount) charCount.textContent = '0';
       } catch {
         feedback.textContent = isTr
-          ? 'Mesaj şu an gönderilemedi. E-posta uygulaman mesajınla açılıyor.'
+          ? 'Mesaj şu an gönderilemedi. E-posta uygulamanız mesajınızla açılıyor.'
           : 'The message could not be sent right now. Opening your email app with your message.';
         feedback.classList.add('error');
         setTimeout(() => {
