@@ -64,8 +64,8 @@
     <!-- 2. Kayan serit -->
     <div class="serit" aria-hidden="true">
       <div class="serit-ic">
-        <span>SpeakTrek Learn</span><b>✦</b><span>Lobby Rush</span><b>✦</b><span>Otelcim</span><b>✦</b><span data-i18n="h.strip.a">Made slowly</span><b>✦</b>
-        <span>SpeakTrek Learn</span><b>✦</b><span>Lobby Rush</span><b>✦</b><span>Otelcim</span><b>✦</b><span data-i18n="h.strip.b">Made slowly</span><b>✦</b>
+        <span>SpeakTrek Learn</span><b>✦</b><span>Lobby Rush</span><b>✦</b><span>Otelcim</span><b>✦</b><span data-i18n="h.strip.a">Android &amp; Web</span><b>✦</b>
+        <span>SpeakTrek Learn</span><b>✦</b><span>Lobby Rush</span><b>✦</b><span>Otelcim</span><b>✦</b><span data-i18n="h.strip.b">Android &amp; Web</span><b>✦</b>
       </div>
     </div>
 
@@ -156,23 +156,37 @@
           <a href="mailto:iletisim@yanmazstudio.com" class="posta">iletisim@yanmazstudio.com</a>
           <button type="button" class="kopyala" id="copyEmailBtn" aria-label="Copy email address"><span data-i18n="h.c.copy">Copy</span></button>
         </div>
-        <p class="kucuk-not" data-i18n="h.c.note">Replies within 1–2 days. Data deletion requests are completed within 14 business days.</p>
+        <ul class="iletisim-bilgi">
+          <li><span class="bilgi-baslik" data-i18n="h.c.i1t">Response time</span><span data-i18n="h.c.i1p">Usually within 1–2 business days</span></li>
+          <li><span class="bilgi-baslik" data-i18n="h.c.i2t">Data deletion</span><span><span data-i18n="h.c.i2p">Completed within 14 business days.</span> <a href="privacy-policy.html#data-deletion" data-i18n="h.c.i2l">Details</a></span></li>
+          <li><span class="bilgi-baslik" data-i18n="h.c.i3t">Help center</span><span><a href="support.html" data-i18n="h.c.i3l">Frequently asked questions</a></span></li>
+        </ul>
       </div>
       <div class="iletisim-form-kutu">
         <form id="contactForm" class="form" novalidate>
           <div class="hp-field" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-          <div class="konu" id="topicPills" role="radiogroup" aria-label="Topic">
+          <div class="form-bas">
+            <h3 data-i18n="h.c.ftitle">Send a message</h3>
+            <p data-i18n="h.c.fsub">All fields are required.</p>
+          </div>
+          <span class="alan-etiket" id="konuEtiket" data-i18n="h.c.topic">Topic</span>
+          <div class="konu" id="topicPills" role="radiogroup" aria-labelledby="konuEtiket">
             <button type="button" class="pill-btn active" data-topic="SpeakTrek Learn">SpeakTrek</button>
             <button type="button" class="pill-btn" data-topic="Lobby Rush (Otelcim)">Lobby Rush</button>
             <button type="button" class="pill-btn" data-topic="Privacy & Data" data-i18n="h.c.t3">Privacy &amp; data</button>
             <button type="button" class="pill-btn" data-topic="General & Store" data-i18n="h.c.t4">Other</button>
           </div>
           <input type="hidden" id="topicInput" name="topic" value="SpeakTrek Learn" />
-          <label class="alan"><span data-i18n="h.c.name">Your name</span><input type="text" id="nameInput" name="name" minlength="2" maxlength="60" required autocomplete="name" /></label>
-          <label class="alan"><span data-i18n="h.c.email">Email</span><input type="email" id="emailInput" name="email" maxlength="120" required autocomplete="email" /></label>
-          <label class="alan"><span><span data-i18n="h.c.msg">Message</span> <small class="sayac"><span id="charCount">0</span>/1500</small></span><textarea id="messageInput" name="message" rows="4" minlength="15" maxlength="1500" required></textarea></label>
+          <div class="alan-ikili">
+            <label class="alan"><span data-i18n="h.c.name">Full name</span><input type="text" id="nameInput" name="name" minlength="2" maxlength="60" required autocomplete="name" data-i18n-ph="h.c.nameph" placeholder="Jane Doe" /></label>
+            <label class="alan"><span data-i18n="h.c.email">Email address</span><input type="email" id="emailInput" name="email" maxlength="120" required autocomplete="email" inputmode="email" data-i18n-ph="h.c.emailph" placeholder="name@example.com" /></label>
+          </div>
+          <label class="alan"><span><span data-i18n="h.c.msg">Message</span> <small class="sayac"><span id="charCount">0</span>/1500</small></span><textarea id="messageInput" name="message" rows="5" minlength="15" maxlength="1500" required data-i18n-ph="h.c.msgph" placeholder="How can we help?"></textarea></label>
           <div id="formFeedback" class="form-feedback" role="status" aria-live="polite"></div>
-          <button type="submit" class="dugme dugme-dolu" id="submitBtn" data-i18n="h.c.send">Send message</button>
+          <div class="form-alt">
+            <button type="submit" class="dugme dugme-dolu" id="submitBtn" data-i18n="h.c.send">Send message</button>
+            <p class="form-gizlilik"><span data-i18n="h.c.privacy">Your details are used only to reply to you.</span> <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a></p>
+          </div>
         </form>
         <div id="contactSuccess" class="basarili" hidden>
           <span class="basarili-isaret">✓</span>
@@ -185,14 +199,48 @@
   </main>
 
   <footer class="alt">
-    <div class="alt-marka">Yanmaz <em>Studio</em></div>
-    <nav class="alt-menu" aria-label="Legal">
-      <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
-      <a href="privacy-policy.html#data-deletion" data-i18n="footer.deletion">Data Deletion</a>
-      <a href="support.html" data-i18n="footer.support">Help Center</a>
-    </nav>
-    <span class="alt-telif">© 2026 Yanmaz Studio</span>
+    <div class="alt-ust">
+      <div class="alt-kimlik">
+        <a href="#" class="alt-marka">Yanmaz <em>Studio</em></a>
+        <p class="alt-tanim" data-i18n="h.f.desc">Independent studio building language learning apps and mobile games.</p>
+        <div class="alt-sosyal" aria-label="Channels">
+          <a href="https://instagram.com/speaktreklearn" target="_blank" rel="noopener noreferrer" class="sosyal-btn" aria-label="Instagram @speaktreklearn" title="Instagram @speaktreklearn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="mailto:iletisim@yanmazstudio.com" class="sosyal-btn" aria-label="Email" title="iletisim@yanmazstudio.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+          <!-- GOOGLE PLAY: magaza sayfasi acilinca span'i <a href="..."> yap ve "pasif" sinifini kaldir -->
+          <span class="sosyal-btn pasif" role="img" aria-label="Google Play (coming soon)" title="Google Play: soon"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.46-1.27V3.084c0-.49.176-.937.46-1.27zm11.243 11.246l2.796 2.796-11.27 6.425 8.474-9.221zm3.896-2.22l2.49 1.42c.71.405.71 1.075 0 1.48l-2.49 1.42-3.035-3.035 3.035-1.285zM6.379 1.719l11.27 6.425-2.796 2.796-8.474-9.221z"/></svg></span>
+          <!-- APP STORE: magaza sayfasi acilinca span'i <a href="..."> yap ve "pasif" sinifini kaldir -->
+          <span class="sosyal-btn pasif" role="img" aria-label="App Store (coming soon)" title="App Store: soon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg></span>
+        </div>
+      </div>
+      <nav class="alt-sutun" aria-label="Studio">
+        <h4 data-i18n="h.f.studio">Studio</h4>
+        <a href="#urunler" data-i18n="h.nav.work">Products</a>
+        <a href="#yaklasim" data-i18n="h.nav.approach">Approach</a>
+        <a href="#iletisim" data-i18n="h.nav.contact">Contact</a>
+      </nav>
+      <nav class="alt-sutun" aria-label="Products">
+        <h4 data-i18n="h.f.products">Products</h4>
+        <a href="https://speaktrek.yanmazstudio.com">SpeakTrek Learn</a>
+        <a href="https://lobbyrush.yanmazstudio.com">Lobby Rush</a>
+      </nav>
+      <nav class="alt-sutun" aria-label="Legal">
+        <h4 data-i18n="h.f.legal">Legal &amp; support</h4>
+        <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="privacy-policy.html#data-deletion" data-i18n="footer.deletion">Data Deletion</a>
+        <a href="support.html" data-i18n="footer.support">Help Center</a>
+      </nav>
+    </div>
+    <div class="alt-alt">
+      <span>© 2026 Yanmaz Studio</span>
+      <a href="mailto:iletisim@yanmazstudio.com">iletisim@yanmazstudio.com</a>
+    </div>
   </footer>
+
+  <!-- Yukari cik: halka sayfanin ne kadarinin okundugunu gosterir (main.js) -->
+  <button type="button" class="yukari" id="scrollTopBtn" aria-label="Back to top" title="Back to top">
+    <svg class="yukari-halka" width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><circle class="halka-zemin" cx="24" cy="24" r="21" /><circle class="halka-dolu" id="progressCircle" cx="24" cy="24" r="21" /></svg>
+    <svg class="yukari-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </button>
 
   <script src="./assets/js/home-sozluk.js"></script>
   <script type="module" src="./assets/js/i18n.js"></script>
