@@ -210,14 +210,15 @@ export function applyLanguage(lang) {
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    if (DICT[activeLang] && DICT[activeLang][key]) {
-      el.textContent = DICT[activeLang][key];
-    }
+    const ek = window.YS_EK_SOZLUK && window.YS_EK_SOZLUK[activeLang];
+    const metin = (ek && ek[key]) || (DICT[activeLang] && DICT[activeLang][key]);
+    if (metin) el.textContent = metin;
   });
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.getAttribute('data-lang') === activeLang);
   });
+  window.YS_CURRENT_LANG = activeLang;
 }
 
 document.addEventListener('DOMContentLoaded', () => {

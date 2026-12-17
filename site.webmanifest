@@ -1,0 +1,10 @@
+{
+  "name": "Yanmaz Studio",
+  "short_name": "Yanmaz",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#f3eee6",
+  "background_color": "#f3eee6",
+  "display": "browser"
+}
