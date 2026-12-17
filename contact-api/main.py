@@ -1,6 +1,8 @@
 import os
 import re
 import time
+from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 import html
 import smtplib
 from email.mime.text import MIMEText
@@ -54,6 +56,18 @@ class ContactPayload(BaseModel):
     message: str = Field(..., min_length=15, max_length=1500)
     website: str = Field(default="", max_length=200)
     elapsed_seconds: int = Field(default=0, ge=0, le=86400)
+    lang: str = Field(default="", max_length=5)
+
+
+# E-postada gorunecek Turkce konu adlari (sitedeki data-topic degerleri anahtar)
+TOPIC_LABELS_TR = {
+    "SpeakTrek Learn": "SpeakTrek Learn",
+    "Lobby Rush (Otelcim)": "Lobby Rush",
+    "Privacy & Data": "Gizlilik ve veri",
+    "General & Store": "Genel ve mağaza",
+}
+# Turkiye saati (UTC+3, yaz saati uygulamasi yok)
+TR_TZ = timezone(timedelta(hours=3))
 
 
 def get_client_ip(request: Request) -> str:
@@ -80,7 +94,7 @@ def check_rate_limit(ip: str, now: float) -> bool:
     return True
 
 
-def send_smtp_email(name: str, sender_email: str, topic: str, message: str, client_ip: str) -> None:
+def send_smtp_email(name: str, sender_email: str, topic: str, message: str, client_ip: str, lang: str = "") -> None:
     smtp_host = os.getenv("SMTP_HOST", "smtp.hostinger.com")
     smtp_port = int(os.getenv("SMTP_PORT", "465"))
     smtp_user = os.getenv("SMTP_USER", "iletisim@yanmazstudio.com")
@@ -90,37 +104,69 @@ def send_smtp_email(name: str, sender_email: str, topic: str, message: str, clie
     if not smtp_pass:
         raise RuntimeError("SMTP_PASS environment variable is not configured.")
 
+    topic_tr = TOPIC_LABELS_TR.get(topic, topic)
+    lang_label = {"tr": "Türkçe", "en": "İngilizce"}.get(lang, "Belirtilmedi")
+    sent_at = datetime.now(TR_TZ).strftime("%d.%m.%Y %H:%M")
+
     safe_name = html.escape(name)
     safe_email = html.escape(sender_email)
-    safe_topic = html.escape(topic)
+    safe_topic = html.escape(topic_tr)
     safe_message = html.escape(message).replace("\n", "<br>")
+    reply_href = html.escape(f"mailto:{sender_email}?subject={quote('Re: ' + topic_tr)}")
 
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"[Yanmaz Studio] {topic} — {name}"
+    msg["Subject"] = f"[Yanmaz Studio] {topic_tr} · {name}"
     msg["From"] = f"Yanmaz Studio Web <{smtp_user}>"
     msg["To"] = recipient
     msg["Reply-To"] = sender_email
 
     plain_body = (
-        f"Konu: {topic}\n"
+        f"Konu: {topic_tr}\n"
         f"Gönderen: {name} <{sender_email}>\n"
+        f"Site dili: {lang_label}\n"
+        f"Tarih: {sent_at}\n"
         f"IP: {client_ip}\n"
         f"{'-' * 40}\n"
         f"{message}\n"
     )
 
+    # Renkler sitedekiyle ayni: krem #f3eee6, murekkep #1c1b19, terra #c4623a, pudra #e9c8b7
+    label = "padding: 6px 0; width: 110px; color: #8a8276; font-size: 13px; vertical-align: top;"
+    value = "padding: 6px 0; color: #1c1b19; font-size: 15px;"
     html_body = f"""
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111827; max-width: 600px;">
-      <div style="border-bottom: 2px solid #005EFF; padding-bottom: 12px; margin-bottom: 16px;">
-        <strong style="color: #005EFF; font-size: 12px; letter-spacing: 0.06em;">YANMAZ STUDIO İLETİŞİM FORMU</strong>
-        <h2 style="margin: 6px 0 0; font-size: 18px; color: #1D3F8F;">{safe_topic}</h2>
-      </div>
-      <p style="margin: 4px 0;"><strong>Gönderen:</strong> {safe_name}</p>
-      <p style="margin: 4px 0;"><strong>E-posta:</strong> <a href="mailto:{safe_email}">{safe_email}</a></p>
-      <p style="margin: 4px 0; color: #64748B; font-size: 12px;"><strong>IP:</strong> {client_ip}</p>
-      <div style="margin-top: 16px; padding: 16px; background: #F4F7FC; border: 1px solid #DCE5F2; border-radius: 8px; line-height: 1.6;">
-        {safe_message}
-      </div>
+    <div style="margin: 0; padding: 24px 12px; background: #f3eee6;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e4ddd2; border-radius: 16px; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+        <tr>
+          <td style="background: #1c1b19; padding: 22px 28px;">
+            <div style="font-family: Georgia, 'Times New Roman', serif; font-size: 20px; color: #f3eee6;">Yanmaz <em>Studio</em></div>
+            <div style="margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #e9c8b7;">İletişim formu</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 26px 28px 8px;">
+            <div style="display: inline-block; padding: 5px 12px; border-radius: 99px; background: #f6e3da; color: #c4623a; font-size: 12px; font-weight: 600;">{safe_topic}</div>
+            <h1 style="margin: 14px 0 18px; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: 26px; line-height: 1.2; color: #1c1b19;">{safe_name}</h1>
+            <table role="presentation" cellpadding="0" cellspacing="0" style="width: 100%; border-top: 1px solid #eee8de;">
+              <tr><td style="{label}">E-posta</td><td style="{value}"><a href="mailto:{safe_email}" style="color: #c4623a;">{safe_email}</a></td></tr>
+              <tr><td style="{label}">Site dili</td><td style="{value}">{lang_label}</td></tr>
+              <tr><td style="{label}">Tarih</td><td style="{value}">{sent_at}</td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 12px 28px 8px;">
+            <div style="padding: 18px 20px; background: #f8f5f0; border-left: 3px solid #c4623a; border-radius: 8px; font-size: 15px; line-height: 1.65; color: #1c1b19;">{safe_message}</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 18px 28px 26px;">
+            <a href="{reply_href}" style="display: inline-block; padding: 12px 22px; border-radius: 99px; background: #1c1b19; color: #f3eee6; font-size: 14px; font-weight: 600; text-decoration: none;">Yanıtla</a>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 14px 28px; background: #f8f5f0; border-top: 1px solid #eee8de; font-size: 11px; color: #a39b8f;">yanmazstudio.com iletişim formundan gönderildi · IP {html.escape(client_ip)}</td>
+        </tr>
+      </table>
     </div>
     """
 
@@ -162,7 +208,7 @@ def handle_contact(payload: ContactPayload, request: Request):
     clean_name = " ".join(payload.name.strip().split())
 
     try:
-        send_smtp_email(clean_name, clean_email, topic, clean_message, client_ip)
+        send_smtp_email(clean_name, clean_email, topic, clean_message, client_ip, payload.lang.strip().lower()[:2])
     except Exception as exc:
         print(f"SMTP Error: {exc}")
         raise HTTPException(status_code=502, detail="Mail delivery failed. Please email iletisim@yanmazstudio.com directly.")
