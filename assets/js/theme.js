@@ -9,7 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!toggleBtn) return;
 
   toggleBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const sistem = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const current = document.documentElement.getAttribute('data-theme') || sistem;
     const next = current === 'dark' ? 'light' : 'dark';
     applyTheme(next);
   });

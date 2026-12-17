@@ -16,8 +16,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/home.css" />
+  <script>
+    // Tema: kayitli secim yoksa cihazin koyu/acik ayarini kullan (sayfa cizilmeden once)
+    (function() {
+      var t = null;
+      try { t = localStorage.getItem('ys_theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
   </script>
@@ -35,6 +44,10 @@
       <a href="support.html" data-i18n="h.nav.support">Support</a>
       <a href="#iletisim" data-i18n="h.nav.contact">Contact</a>
     </nav>
+    <button type="button" class="tema-btn" id="themeToggle" aria-label="Koyu / açık tema" title="Koyu / açık tema">
+      <svg class="ikon-gunes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <svg class="ikon-ay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
     <div class="dil" role="group" aria-label="Language">
       <button type="button" class="lang-btn" data-lang="en">EN</button>
       <button type="button" class="lang-btn" data-lang="tr">TR</button>
@@ -244,6 +257,7 @@
 
   <script src="./assets/js/home-sozluk.js"></script>
   <script type="module" src="./assets/js/i18n.js"></script>
+  <script type="module" src="./assets/js/theme.js"></script>
   <script type="module" src="./assets/js/main.js"></script>
   <script type="module" src="./assets/js/home.js"></script>
   <script type="module" src="./assets/js/studio-scene.js"></script>
