@@ -19,11 +19,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/home.css" />
   <script>
-    // Tema: kayitli secim yoksa cihazin koyu/acik ayarini kullan (sayfa cizilmeden once)
+    // Tema: kayitli secim yoksa acik tema (sayfa cizilmeden once)
     (function() {
       var t = null;
       try { t = localStorage.getItem('ys_theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t !== 'dark' && t !== 'light') t = 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
