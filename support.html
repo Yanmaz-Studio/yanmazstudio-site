@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Help Center &amp; App Support — Yanmaz Studio</title>
   <meta name="description" content="Official Help Center and technical support for SpeakTrek Learn, Lobby Rush (Otelcim) and Finansım by Yanmaz Studio." />
 
@@ -18,58 +18,45 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
-  <link rel="stylesheet" href="./assets/css/legal-tema.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/home.css" />
+  <link rel="stylesheet" href="./assets/css/sayfa.css" />
+  <meta name="theme-color" content="#4aa5f5" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
-  <div class="bg-grid-overlay" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="Yanmaz Studio Home">
-        <span class="brand-badge" aria-hidden="true"></span>
-        <span class="brand-text">Yanmaz Studio</span>
-      </a>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html#urunler" data-i18n="nav.products">Products</a>
-        <a href="index.html#yaklasim" data-i18n="nav.approach">Approach</a>
-        <a href="support.html" class="active" data-i18n="nav.support">Support</a>
-        <a href="index.html#iletisim" data-i18n="nav.contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <span class="lang-sep">/</span>
-          <button type="button" class="lang-btn" data-lang="tr">TR</button>
-        </div>
-
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle Color Theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+  <header class="ust" id="ust">
+    <a href="index.html" class="marka" aria-label="Yanmaz Studio">
+      <!-- LOGO YERI: assets/img/logo.svg (yatay logo, en az 160x40) gelince asagidaki img'nin src'sini degistir -->
+      <img src="assets/img/logo-yer-tutucu.svg" alt="" width="32" height="32" class="marka-isaret" />
+      <span class="marka-ad">Yanmaz <em>Studio</em></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html#urunler" data-i18n="h.nav.work">Work</a>
+      <a href="index.html#yaklasim" data-i18n="h.nav.approach">Approach</a>
+      <a href="support.html" aria-current="page" data-i18n="h.nav.support">Support</a>
+      <a href="index.html#iletisim" data-i18n="h.nav.contact">Contact</a>
+    </nav>
+    <button type="button" class="tema-btn" id="themeToggle" aria-label="Koyu / açık tema" title="Koyu / açık tema">
+      <svg class="ikon-gunes" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <svg class="ikon-ay" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+    <div class="dil" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="tr">TR</button>
     </div>
+    <button type="button" class="menu-ac" id="menuAc" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main class="subpage-main">
-    <div class="container subpage-container">
-      <div class="subpage-header">
-        <span class="section-kicker" data-i18n="support.kicker">HELP CENTER</span>
+  <main>
+      <div class="sayfa-bas">
         <h1 data-i18n="support.title">App Support &amp; Frequently Asked Questions</h1>
-        <p class="subpage-lead" data-i18n="support.subtitle">
+        <p data-i18n="support.subtitle">
           Find quick answers for SpeakTrek Learn, Lobby Rush (Otelcim) and Finansım, manage account data, or report a technical issue.
         </p>
 
-        <div class="filter-bar" id="faqFilters" role="tablist">
+        <div class="filtre" id="faqFilters">
           <button type="button" class="filter-btn active" data-filter="all" data-i18n="support.fAll">All Products</button>
           <button type="button" class="filter-btn" data-filter="speaktrek" data-i18n="support.fSpeaktrek">SpeakTrek Learn</button>
           <button type="button" class="filter-btn" data-filter="lobby-rush" data-i18n="support.fLobby">Lobby Rush (Otelcim)</button>
@@ -78,12 +65,12 @@
         </div>
       </div>
 
-      <div class="faq-list" id="faqList">
+      <div class="sorular" id="faqList">
         <details class="faq-item" data-cat="speaktrek" open>
           <summary>
             <span class="faq-badge">SpeakTrek Learn</span>
             <span class="faq-q" data-i18n="support.q1.q">How does cross-language learning work in SpeakTrek Learn?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q1.a">
             SpeakTrek Learn allows you to choose any base language you already know and practice a target language through structured AI dialogue scenarios, vocabulary bridges, and real-time feedback.
@@ -94,7 +81,7 @@
           <summary>
             <span class="faq-badge">SpeakTrek Learn</span>
             <span class="faq-q" data-i18n="support.q2.q">Can I sync my learning progress across multiple devices?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q2.a">
             Your progress is stored locally on your device by default. If you create an optional account in the app, your progress is securely synced to our cloud server so you can continue on another device.
@@ -105,7 +92,7 @@
           <summary>
             <span class="faq-badge">Lobby Rush</span>
             <span class="faq-q" data-i18n="support.q3.q">My game progress in Lobby Rush didn't restore after reinstalling. What should I do?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q3.a">
             Offline guest progress is stored locally on your device and removed when the app is uninstalled. If you linked a cloud profile or Google Play Games / Game Center account, sign back in from Settings → Restore Progress.
@@ -116,7 +103,7 @@
           <summary>
             <span class="faq-badge">Lobby Rush</span>
             <span class="faq-q" data-i18n="support.q4.q">How do I report a bug or performance issue in Lobby Rush?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q4.a">
             Please send your device model, OS version, and a short description of the issue via our contact form or email iletisim@yanmazstudio.com so we can reproduce and fix it in the next patch.
@@ -127,7 +114,7 @@
           <summary>
             <span class="faq-badge">Finansım</span>
             <span class="faq-q" data-i18n="support.q6.q">Where does Finansım keep my records?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q6.a">
             If you use it without an account, your records stay on your device. If you sign in with Google and turn on backup, a copy is kept on our server so you can sync your devices. Anything you share in the Home area is also on the server.
@@ -138,7 +125,7 @@
           <summary>
             <span class="faq-badge">Finansım</span>
             <span class="faq-q" data-i18n="support.q7.q">Does Finansım connect to my bank?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q7.a">
             No. You enter the records yourself. Finansım does not connect to your bank account and never asks for a card number or bank password.
@@ -149,7 +136,7 @@
           <summary>
             <span class="faq-badge" data-i18n="support.fAccount">Account &amp; Data</span>
             <span class="faq-q" data-i18n="support.q5.q">How do I permanently delete my account and personal data?</span>
-            <span class="faq-icon">+</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q5.a">
             Send an email to iletisim@yanmazstudio.com with the subject 'Data Deletion Request', specifying the app name (SpeakTrek Learn, Lobby Rush or Finansım) and your registered email address. All server-side records are permanently deleted within 14 business days.
@@ -157,55 +144,65 @@
         </details>
       </div>
 
-      <div class="support-cta-box">
+      <section class="yeniler">
+        <h2 data-i18n="support.ctaTitle">Still need assistance?</h2>
         <div>
-          <h3 data-i18n="support.ctaTitle">Still need assistance?</h3>
           <p data-i18n="support.ctaDesc">Reach our studio team directly and we will get back to you within 24–48 hours.</p>
+          <a href="index.html#iletisim" class="dugme dugme-ana" data-i18n="support.ctaBtn">Open Contact Form</a>
         </div>
-        <a href="index.html#iletisim" class="btn btn-primary" data-i18n="support.ctaBtn">Open Contact Form</a>
-      </div>
-    </div>
+      </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-copy">© 2026 Yanmaz Studio</span>
-        <div class="footer-nav">
-          <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
-          <a href="privacy-policy.html#data-deletion" data-i18n="footer.deletion">Data Deletion</a>
-          <a href="support.html" data-i18n="footer.support">Help Center</a>
-          <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+  <footer class="alt">
+    <div class="alt-ust">
+      <div class="alt-kimlik">
+        <a href="index.html" class="alt-marka">Yanmaz <em>Studio</em></a>
+        <p class="alt-tanim" data-i18n="h.f.desc">Independent studio building language learning apps and mobile games.</p>
+        <div class="alt-sosyal" aria-label="Channels">
+          <a href="https://instagram.com/speaktreklearn" target="_blank" rel="noopener noreferrer" class="sosyal-btn" aria-label="Instagram @speaktreklearn" title="Instagram @speaktreklearn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+          <a href="mailto:iletisim@yanmazstudio.com" class="sosyal-btn" aria-label="Email" title="iletisim@yanmazstudio.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+          <!-- GOOGLE PLAY: magaza sayfasi acilinca span'i <a href="..."> yap ve "pasif" sinifini kaldir -->
+          <span class="sosyal-btn pasif" role="img" aria-label="Google Play (coming soon)" title="Google Play: soon"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.46-1.27V3.084c0-.49.176-.937.46-1.27zm11.243 11.246l2.796 2.796-11.27 6.425 8.474-9.221zm3.896-2.22l2.49 1.42c.71.405.71 1.075 0 1.48l-2.49 1.42-3.035-3.035 3.035-1.285zM6.379 1.719l11.27 6.425-2.796 2.796-8.474-9.221z"/></svg></span>
+          <!-- APP STORE: magaza sayfasi acilinca span'i <a href="..."> yap ve "pasif" sinifini kaldir -->
+          <span class="sosyal-btn pasif" role="img" aria-label="App Store (coming soon)" title="App Store: soon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg></span>
         </div>
       </div>
-
-      <div class="footer-socials" aria-label="Official Channels & Stores">
-        <a href="https://instagram.com/speaktreklearn" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram @speaktreklearn" title="Instagram (@speaktreklearn)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-        </a>
-        <a href="mailto:iletisim@yanmazstudio.com" class="social-btn" aria-label="Email Yanmaz Studio" title="iletisim@yanmazstudio.com">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </a>
-        <a href="#" class="social-btn" aria-label="Google Play Developer Page" title="Google Play (Coming Soon)">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.46-1.27V3.084c0-.49.176-.937.46-1.27zm11.243 11.246l2.796 2.796-11.27 6.425 8.474-9.221zm3.896-2.22l2.49 1.42c.71.405.71 1.075 0 1.48l-2.49 1.42-3.035-3.035 3.035-1.285zM6.379 1.719l11.27 6.425-2.796 2.796-8.474-9.221z"/></svg>
-        </a>
-        <a href="#" class="social-btn" aria-label="Apple App Store Developer Page" title="App Store (Coming Soon)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.08.08 2.16-.53 2.83-1.34z"/></svg>
-        </a>
-      </div>
+      <nav class="alt-sutun" aria-label="Studio">
+        <h4 data-i18n="h.f.studio">Studio</h4>
+        <a href="index.html#urunler" data-i18n="h.nav.work">Products</a>
+        <a href="index.html#yaklasim" data-i18n="h.nav.approach">Approach</a>
+        <a href="index.html#iletisim" data-i18n="h.nav.contact">Contact</a>
+      </nav>
+      <nav class="alt-sutun" aria-label="Products">
+        <h4 data-i18n="h.f.products">Products</h4>
+        <a href="https://speaktrek.yanmazstudio.com">SpeakTrek Learn</a>
+        <a href="https://lobbyrush.yanmazstudio.com">Lobby Rush</a>
+        <a href="https://finans.yanmazstudio.com">Finansım</a>
+      </nav>
+      <nav class="alt-sutun" aria-label="Legal">
+        <h4 data-i18n="h.f.legal">Legal &amp; support</h4>
+        <a href="privacy-policy.html" data-i18n="footer.privacy">Privacy Policy</a>
+        <a href="privacy-policy.html#data-deletion" data-i18n="footer.deletion">Data Deletion</a>
+        <a href="support.html" data-i18n="footer.support">Help Center</a>
+        <a href="kvkk.html">KVKK Aydınlatma Metni</a>
+      </nav>
+    </div>
+    <div class="alt-alt">
+      <span>© 2026 Yanmaz Studio</span>
+      <a href="mailto:iletisim@yanmazstudio.com">iletisim@yanmazstudio.com</a>
     </div>
   </footer>
 
-  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top">
-    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48">
-      <circle class="progress-ring-bg" cx="24" cy="24" r="21" stroke-width="2.5" fill="none" />
-      <circle class="progress-ring-fill" id="progressCircle" cx="24" cy="24" r="21" stroke-width="2.5" fill="none" />
-    </svg>
-    <svg class="arrow-up" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+  <!-- Yukari cik: halka sayfanin ne kadarinin okundugunu gosterir (main.js) -->
+  <button type="button" class="yukari" id="scrollTopBtn" aria-label="Back to top" title="Back to top">
+    <svg class="yukari-halka" width="100%" height="100%" viewBox="0 0 48 48" aria-hidden="true"><circle class="halka-zemin" cx="24" cy="24" r="21" /><circle class="halka-dolu" id="progressCircle" cx="24" cy="24" r="21" /></svg>
+    <svg class="yukari-ok" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
   </button>
 
+  <script src="./assets/js/home-sozluk.js"></script>
   <script type="module" src="./assets/js/theme.js"></script>
   <script type="module" src="./assets/js/i18n.js"></script>
   <script type="module" src="./assets/js/main.js"></script>
+  <script type="module" src="./assets/js/home.js"></script>
 </body>
 </html>
