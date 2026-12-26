@@ -1,0 +1,57 @@
+/* Alt sayfalar (destek, gizlilik, KVKK). Ust cubuk, alt bilgi, dugmeler ve yukari ok home.css'ten gelir; burada yalniz icerik var. */
+.menu a[aria-current] { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+/* Baslik bandi: ana sayfadaki gokyuzu */
+.sayfa-bas { padding: 132px var(--kenar) clamp(40px, 5vw, 64px); background: linear-gradient(var(--gok-ust), var(--gok-alt)); }
+.sayfa-bas h1 { max-width: 18ch; font-weight: 800; font-size: clamp(38px, 5vw, 66px); line-height: 1.02; letter-spacing: -.02em; }
+.sayfa-bas p { max-width: 56ch; margin-top: 16px; font-size: 18px; font-weight: 500; line-height: 1.5; }
+.filtre { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.filter-btn { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: rgba(255,255,255,.6); color: #0b1a3a; font: 600 15px var(--sans); cursor: pointer; }
+.filter-btn:hover { background: #fff; }
+.filter-btn.active { background: #0b1a3a; color: #fff; }
+
+/* Sorular */
+.sorular { max-width: 960px; padding: clamp(32px, 4vw, 56px) 0 clamp(56px, 7vw, 96px); margin-left: var(--kenar); margin-right: var(--kenar); }
+.faq-item { border-bottom: 1px solid var(--cizgi); }
+.faq-item summary { display: grid; grid-template-columns: 124px 1fr 24px; align-items: center; gap: 6px 20px; padding: 22px 0; list-style: none; cursor: pointer; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-badge { font-size: 14px; font-weight: 600; color: var(--terra); }
+.faq-item[data-cat="speaktrek"] .faq-badge { color: #3f4ccc; }
+.faq-item[data-cat="lobby-rush"] .faq-badge { color: #c23a12; }
+.faq-item[data-cat="finansim"] .faq-badge { color: #0a55cc; }
+.faq-q { font: 700 20px/1.3 var(--serif); }
+.faq-item summary:hover .faq-q { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.faq-icon { font-size: 26px; line-height: 1; text-align: center; transition: transform .2s; }
+.faq-item[open] .faq-icon { transform: rotate(45deg); }
+.faq-a { max-width: 68ch; margin-left: 144px; padding-bottom: 26px; color: var(--gri); }
+
+/* Yasal metin */
+.metin { max-width: 760px; padding: clamp(32px, 4vw, 56px) 0 clamp(64px, 8vw, 110px); margin-left: var(--kenar); margin-right: var(--kenar); }
+.metin section { margin-bottom: 38px; }
+.metin h2 { font-size: 27px; line-height: 1.2; margin-bottom: 12px; }
+.metin h3 { font-size: 19px; line-height: 1.3; margin: 20px 0 6px; }
+.metin p, .metin li { margin-bottom: 10px; color: var(--gri); overflow-wrap: break-word; }
+.metin strong { color: var(--murekkep); font-weight: 600; }
+.metin ul { padding-left: 20px; }
+.metin a { color: var(--terra); text-underline-offset: 3px; }
+.metin .highlight-box { padding: clamp(20px, 3vw, 30px); border-radius: 20px; background: var(--trek-zemin); }
+.metin .highlight-box p { margin: 0; color: var(--murekkep); }
+.kvkk-tablo { overflow-x: auto; margin: 12px 0; }
+.kvkk-tablo table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.kvkk-tablo th, .kvkk-tablo td { padding: 10px; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: top; }
+.kvkk-tablo th { font-weight: 600; }
+
+[data-theme="dark"] .filter-btn:not(.active) { background: rgba(255,255,255,.14); color: #fff; }
+[data-theme="dark"] .filter-btn:not(.active):hover { background: rgba(255,255,255,.26); }
+[data-theme="dark"] .filter-btn.active { background: #fff; color: #0b1a3a; }
+[data-theme="dark"] .faq-item[data-cat="speaktrek"] .faq-badge { color: #b9bfff; }
+[data-theme="dark"] .faq-item[data-cat="lobby-rush"] .faq-badge { color: #ffb08f; }
+[data-theme="dark"] .faq-item[data-cat="finansim"] .faq-badge { color: #8db8ff; }
+
+@media (max-width: 700px) {
+  .sayfa-bas { padding-top: 104px; }
+  .faq-item summary { grid-template-columns: 1fr 24px; padding: 18px 0; }
+  .faq-badge { grid-column: 1 / -1; }
+  .faq-q { font-size: 18px; }
+  .faq-a { margin-left: 0; }
+}
