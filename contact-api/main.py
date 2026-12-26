@@ -42,6 +42,7 @@ ip_daily_history: Dict[str, Deque[float]] = {}
 ALLOWED_TOPICS = {
     "SpeakTrek Learn",
     "Lobby Rush (Otelcim)",
+    "Finansım",
     "Privacy & Data",
     "General & Store",
 }
@@ -64,6 +65,7 @@ class ContactPayload(BaseModel):
 TOPIC_LABELS_TR = {
     "SpeakTrek Learn": "SpeakTrek Learn",
     "Lobby Rush (Otelcim)": "Lobby Rush",
+    "Finansım": "Finansım",
     "Privacy & Data": "Gizlilik ve veri",
     "General & Store": "Genel ve mağaza",
 }

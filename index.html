@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Yanmaz Studio | Mobile &amp; web applications</title>
-  <meta name="description" content="Yanmaz Studio is an independent software studio building mobile and web applications, from learning tools to 3D games." />
-  <meta name="theme-color" content="#f5f8fd" />
+  <meta name="description" content="Yanmaz Studio is an independent software studio building mobile and web apps and games." />
+  <meta name="theme-color" content="#4aa5f5" />
   <!-- LOGO YERLERI (gercek logo gelince degistir): favicon.svg, apple-touch-icon 180x180, og-image 1200x630 -->
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
   <meta property="og:title" content="Yanmaz Studio" />
-  <meta property="og:description" content="Mobile and web applications, from learning tools to 3D games." />
+  <meta property="og:description" content="We make apps and games for phones and the web." />
   <meta property="og:image" content="https://yanmazstudio.com/assets/img/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/home.css" />
   <script>
     // Tema: kayitli secim yoksa acik tema (sayfa cizilmeden once)
@@ -26,9 +26,6 @@
       if (t !== 'dark' && t !== 'light') t = 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
-  </script>
-  <script type="importmap">
-    { "imports": { "three": "https://unpkg.com/three@0.170.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/" } }
   </script>
 </head>
 <body>
@@ -56,113 +53,98 @@
   </header>
 
   <main>
-    <!-- 1. Giris: buyuk baslik + gercekci 3D nesneler (kaydirdikca doner, imlece bakar) -->
+    <!-- 1. Giris: studyonun gezegeni. Semboller Lobby Rush'tan, Trek SpeakTrek'ten -->
     <section class="giris" id="giris">
-      <div class="giris-sahne" id="sahne" aria-hidden="true"></div>
-      <div class="giris-metin">
-        <p class="ust-yazi" data-i18n="h.hero.kicker">Independent studio · Est. 2026</p>
-        <h1 class="dev-baslik">
-          <span data-i18n="h.hero.l1">Mobile &amp; web</span>
-          <span class="italik" data-i18n="h.hero.l2">applications.</span>
-        </h1>
-        <p class="giris-alt" data-i18n="h.hero.sub">We design language learning apps and small, tactile 3D games with the patience of a craft workshop.</p>
-        <div class="giris-dugmeler">
-          <a href="#urunler" class="dugme dugme-dolu" data-i18n="h.hero.cta1">See our work</a>
-          <a href="#iletisim" class="dugme dugme-cizgi" data-i18n="h.hero.cta2">Write to us</a>
+      <div class="gok" aria-hidden="true">
+        <img class="bulut b1" src="assets/img/gezegen/bulut.webp" alt="" /><img class="bulut b2" src="assets/img/gezegen/bulut.webp" alt="" /><img class="bulut b3" src="assets/img/gezegen/bulut.webp" alt="" />
+        <div class="dunya">
+          <div class="gezegen" id="gezegen"></div>
+          <div class="yolcu"><img class="trek" src="assets/img/gezegen/trek.webp" alt="" /><img class="minibus" src="assets/img/gezegen/minibus.webp" alt="" /></div>
         </div>
       </div>
-      <div class="kaydir-ipucu" aria-hidden="true"><span data-i18n="h.hero.scroll">Scroll</span><i></i></div>
+      <div class="giris-metin">
+        <h1 data-i18n="h.hero.title">We make apps and games.</h1>
+        <p data-i18n="h.hero.sub">Yanmaz Studio is an independent studio building for phones and the web. SpeakTrek, Lobby Rush and Finansım are out now, with more on the way.</p>
+        <div class="dugmeler">
+          <a href="#urunler" class="dugme dugme-ana" data-i18n="h.hero.see">See our products</a>
+          <a href="#iletisim" class="dugme dugme-dolu" data-i18n="h.hero.write">Write to us</a>
+        </div>
+      </div>
     </section>
 
-    <!-- 2. Kayan serit -->
-    <div class="serit" aria-hidden="true">
-      <div class="serit-ic">
-        <span>SpeakTrek Learn</span><b>✦</b><span>Lobby Rush</span><b>✦</b><span>Otelcim</span><b>✦</b><span data-i18n="h.strip.a">Android &amp; Web</span><b>✦</b>
-        <span>SpeakTrek Learn</span><b>✦</b><span>Lobby Rush</span><b>✦</b><span>Otelcim</span><b>✦</b><span data-i18n="h.strip.b">Android &amp; Web</span><b>✦</b>
-      </div>
+    <!-- 2. Urunler: her biri kendi renginde, gercek ekran goruntuleriyle.
+         YENI UYGULAMA: bir <section class="urun ..."> blogunu kopyala, "Yeni uygulamalar" bandinin ustune koy.
+         Yazi ve gorsel yer degistirmesi siraya gore kendiliginden olur. Renkler home.css'te --zemin, --vurgu, --golge.
+         Metinler home-sozluk.js'te (EN ve TR), ekran goruntusu 600x1298 webp olarak assets/img/ekran/ icine. -->
+    <div id="urunler">
+      <section class="urun urun-trek" aria-labelledby="trekBaslik">
+        <div class="urun-yazi">
+          <h2 id="trekBaslik">SpeakTrek Learn</h2>
+          <p class="urun-ana" data-i18n="h.st.desc">Learn English or Turkish from the very first word: see it, hear it, say it.</p>
+          <p data-i18n="h.st.more">The course has 51 units and 686 lessons, from Pre-A1 to C2. Word cards, listening, speaking and short games follow one path, and Trek the caracal walks it with you.</p>
+          <p class="urun-not" data-i18n="h.st.note">Courses run between Turkish and English. German and Spanish are on the way.</p>
+          <a href="https://speaktrek.yanmazstudio.com" class="dugme dugme-urun" data-i18n="h.st.link">Open SpeakTrek</a>
+        </div>
+        <div class="ekranlar">
+          <img class="ekran" src="assets/img/ekran/speaktrek-yolculuk.webp" width="600" height="1298" loading="lazy" alt="SpeakTrek lesson path" data-i18n-alt="h.st.alt1" />
+          <img class="ekran" src="assets/img/ekran/speaktrek-kelime.webp" width="600" height="1298" loading="lazy" alt="SpeakTrek word card: hello, merhaba" data-i18n-alt="h.st.alt2" />
+        </div>
+      </section>
+
+      <section class="urun urun-lobby" aria-labelledby="lobbyBaslik">
+        <div class="zemin" aria-hidden="true"></div>
+        <div class="urun-yazi">
+          <h2 id="lobbyBaslik">Lobby Rush</h2>
+          <p class="urun-ana" data-i18n="h.lr.desc">Your grandfather left you a dusty, empty hotel. Bring it back to life.</p>
+          <p data-i18n="h.lr.more">Welcome guests at the desk, clean the rooms, hire staff and open new areas. There are five hotels on the island, from a small town to a palace.</p>
+          <p class="urun-not" data-i18n="h.lr.note">Free in the browser. Coming to Google Play. Its Turkish name is Otelcim.</p>
+          <a href="https://lobbyrush.yanmazstudio.com" class="dugme dugme-urun" data-i18n="h.lr.link">Play Lobby Rush</a>
+        </div>
+        <div class="ekranlar">
+          <img class="ekran" src="assets/img/ekran/lobby-oyun.webp" width="600" height="1298" loading="lazy" alt="Lobby Rush: a guest at the reception desk" data-i18n-alt="h.lr.alt1" />
+          <img class="ekran" src="assets/img/ekran/lobby-harita.webp" width="600" height="1298" loading="lazy" alt="Lobby Rush island map with five hotels" data-i18n-alt="h.lr.alt2" />
+        </div>
+      </section>
+
+      <section class="urun urun-finans" aria-labelledby="finansBaslik">
+        <div class="urun-yazi">
+          <img class="urun-simge" src="assets/img/ekran/finansim-simge.webp" width="192" height="192" loading="lazy" alt="" />
+          <h2 id="finansBaslik">Finansım</h2>
+          <p class="urun-ana" data-i18n="h.fn.desc">See your debts, upcoming payments, income and spending in one place.</p>
+          <p data-i18n="h.fn.more">You enter the records yourself, and it never asks for a bank password. Set a monthly budget, see due dates on the calendar and track shared home expenses together.</p>
+          <p class="urun-not" data-i18n="h.fn.note">No account needed: your records stay on your device. If you like, sign in with Google to back them up. No ads. Coming to Google Play.</p>
+          <a href="https://finans.yanmazstudio.com" class="dugme dugme-urun" data-i18n="h.fn.link">Open Finansım</a>
+        </div>
+        <div class="ekranlar">
+          <img class="ekran" src="assets/img/ekran/finansim-ozet.webp" width="600" height="1160" loading="lazy" alt="Finansım summary screen with sample records" data-i18n-alt="h.fn.alt1" />
+          <img class="ekran" src="assets/img/ekran/finansim-takvim.webp" width="600" height="1160" loading="lazy" alt="Finansım calendar with upcoming payments" data-i18n-alt="h.fn.alt2" />
+        </div>
+      </section>
+
+      <section class="yeniler" aria-labelledby="yeniBaslik">
+        <h2 id="yeniBaslik" data-i18n="h.next.title">More apps are on the way</h2>
+        <div>
+          <p data-i18n="h.next.desc">We are preparing new apps for phones and the web. Leave your email and we will write to you when one launches.</p>
+          <a href="#iletisim" class="dugme dugme-ana" data-i18n="h.next.link">Tell me when it launches</a>
+        </div>
+      </section>
     </div>
 
-    <!-- 3. Manifesto: kelimeler kaydirdikca belirir -->
-    <section class="manifesto" id="manifesto">
-      <p class="ust-yazi" data-i18n="h.man.kicker">The studio</p>
-      <p class="manifesto-metin" id="manifestoMetin" data-i18n="h.man.text">We believe good software should feel like a well-made object: calm, honest and a little delightful. Every screen is drawn, tested on real phones and trimmed until nothing is in the way.</p>
-    </section>
-
-    <!-- 4. Urunler: dikey kaydirma yatay seride donusur -->
-    <section class="urunler" id="urunler">
-      <div class="urunler-yapiskan">
-        <div class="urunler-bas">
-          <p class="ust-yazi" data-i18n="h.work.kicker">Selected work</p>
-          <h2 class="bolum-baslik" data-i18n="h.work.title">Two worlds, one workshop</h2>
-          <div class="serit-kontrol">
-            <div class="ilerleme" aria-hidden="true"><i id="urunIlerleme"></i></div>
-            <button type="button" class="serit-ok" id="seritGeri" aria-label="Previous" aria-controls="urunSerit"><span aria-hidden="true">←</span></button>
-            <button type="button" class="serit-ok ileri" id="seritIleri" aria-label="Next" aria-controls="urunSerit"><span aria-hidden="true">→</span></button>
-          </div>
-        </div>
-        <div class="urun-serit" id="urunSerit">
-          <article class="urun-kart kart-speaktrek">
-            <div class="urun-gorsel">
-              <div class="telefon">
-                <div class="telefon-ekran ekran-speaktrek">
-                  <span class="cip">EN → DE</span>
-                  <b class="kelime" id="ornekKelime">die Reise</b>
-                  <small class="anlam" data-i18n="h.st.mean">the journey</small>
-                  <div class="ses-dalga"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                </div>
-              </div>
-            </div>
-            <div class="urun-bilgi">
-              <span class="etiket" data-i18n="h.st.tag">Language app · Android &amp; Web</span>
-              <h3>SpeakTrek Learn</h3>
-              <p data-i18n="h.st.desc">Speak, listen and remember in Turkish, English, German and Spanish. Free, offline-friendly and built around your own voice.</p>
-              <a href="https://speaktrek.yanmazstudio.com" class="baglanti" data-i18n="h.st.link">Open SpeakTrek →</a>
-            </div>
-          </article>
-
-          <article class="urun-kart kart-lobby">
-            <div class="urun-gorsel">
-              <div class="otel-kup" aria-hidden="true">
-                <div class="kup-kat k3"></div><div class="kup-kat k2"></div><div class="kup-kat k1"></div>
-                <span class="kup-tabela">LOBBY</span>
-              </div>
-            </div>
-            <div class="urun-bilgi">
-              <span class="etiket" data-i18n="h.lr.tag">3D idle game · Web, soon on Google Play</span>
-              <h3>Lobby Rush <small>/ Otelcim</small></h3>
-              <p data-i18n="h.lr.desc">Run a tiny hotel, clean rooms, hire staff and grow floor by floor. A cozy arcade game in a hand-built 3D world.</p>
-              <a href="https://lobbyrush.yanmazstudio.com" class="baglanti" data-i18n="h.lr.link">Play in the browser →</a>
-            </div>
-          </article>
-
-          <article class="urun-kart kart-yakinda">
-            <div class="urun-gorsel"><div class="yakinda-daire"><span data-i18n="h.next.badge">In the workshop</span></div></div>
-            <div class="urun-bilgi">
-              <span class="etiket" data-i18n="h.next.tag">Next</span>
-              <h3 data-i18n="h.next.title">Something new is cooking</h3>
-              <p data-i18n="h.next.desc">We release slowly and on purpose. Leave a note if you want to hear about it first.</p>
-              <a href="#iletisim" class="baglanti" data-i18n="h.next.link">Get in touch →</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Yaklasim -->
+    <!-- 3. Yaklasim -->
     <section class="yaklasim" id="yaklasim">
-      <p class="ust-yazi" data-i18n="h.app.kicker">How we work</p>
-      <h2 class="bolum-baslik" data-i18n="h.app.title">Small team, careful hands</h2>
-      <ol class="ilkeler">
-        <li class="ilke"><span class="ilke-no">01</span><h3 data-i18n="h.app.1t">Phone first</h3><p data-i18n="h.app.1p">Everything is designed and tested on real, ordinary phones before anything else.</p></li>
-        <li class="ilke"><span class="ilke-no">02</span><h3 data-i18n="h.app.2t">Privacy by default</h3><p data-i18n="h.app.2p">Your progress stays on your device unless you choose to back it up. No ads selling your attention.</p></li>
-        <li class="ilke"><span class="ilke-no">03</span><h3 data-i18n="h.app.3t">Crafted, not churned</h3><p data-i18n="h.app.3p">Hand-built 3D scenes, sound and motion; fewer features, finished properly.</p></li>
-      </ol>
+      <div>
+        <h2 class="bolum-baslik" data-i18n="h.man.text">We are a small team. We test every release on real phones before it goes live.</h2>
+      </div>
+      <dl class="ilkeler">
+        <div><dt data-i18n="h.app.1t">Mobile first</dt><dd data-i18n="h.app.1p">Every screen is designed on a phone first and tested on different screen sizes.</dd></div>
+        <div><dt data-i18n="h.app.2t">Privacy</dt><dd data-i18n="h.app.2p">Your progress is stored on your device. Cloud backup happens only if you turn it on.</dd></div>
+        <div><dt data-i18n="h.app.3t">Focused products</dt><dd data-i18n="h.app.3p">We do not add features for the sake of it. We focus on making everything we ship work properly.</dd></div>
+      </dl>
     </section>
 
-    <!-- 6. Iletisim (form main.js ile calisir) -->
+    <!-- 4. Iletisim (form main.js ile calisir) -->
     <section class="iletisim" id="iletisim">
       <div class="iletisim-sol">
-        <p class="ust-yazi" data-i18n="h.c.kicker">Contact</p>
         <h2 class="bolum-baslik" data-i18n="h.c.title">Say hello</h2>
         <p class="iletisim-yazi" data-i18n="h.c.desc">Questions about an app, store pages, data deletion or working together: we read every message.</p>
         <div class="posta-kart">
@@ -186,6 +168,7 @@
           <div class="konu" id="topicPills" role="radiogroup" aria-labelledby="konuEtiket">
             <button type="button" class="pill-btn active" data-topic="SpeakTrek Learn">SpeakTrek</button>
             <button type="button" class="pill-btn" data-topic="Lobby Rush (Otelcim)">Lobby Rush</button>
+            <button type="button" class="pill-btn" data-topic="Finansım">Finansım</button>
             <button type="button" class="pill-btn" data-topic="Privacy & Data" data-i18n="h.c.t3">Privacy &amp; data</button>
             <button type="button" class="pill-btn" data-topic="General & Store" data-i18n="h.c.t4">Other</button>
           </div>
@@ -235,6 +218,7 @@
         <h4 data-i18n="h.f.products">Products</h4>
         <a href="https://speaktrek.yanmazstudio.com">SpeakTrek Learn</a>
         <a href="https://lobbyrush.yanmazstudio.com">Lobby Rush</a>
+        <a href="https://finans.yanmazstudio.com">Finansım</a>
       </nav>
       <nav class="alt-sutun" aria-label="Legal">
         <h4 data-i18n="h.f.legal">Legal &amp; support</h4>
@@ -261,6 +245,5 @@
   <script type="module" src="./assets/js/theme.js"></script>
   <script type="module" src="./assets/js/main.js"></script>
   <script type="module" src="./assets/js/home.js"></script>
-  <script type="module" src="./assets/js/studio-scene.js"></script>
 </body>
 </html>
