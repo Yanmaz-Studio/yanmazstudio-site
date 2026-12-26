@@ -57,7 +57,7 @@ const DICT = {
     "contact.success.newBtn": "Send Another Message",
     "support.kicker": "HELP CENTER",
     "support.title": "App Support & Frequently Asked Questions",
-    "support.subtitle": "Find quick answers for SpeakTrek Learn and Lobby Rush (Otelcim), manage account data, or report a technical issue.",
+    "support.subtitle": "Find quick answers for SpeakTrek Learn, Lobby Rush (Otelcim) and Finansım, manage account data, or report a technical issue.",
     "support.fAll": "All Products",
     "support.fSpeaktrek": "SpeakTrek Learn",
     "support.fLobby": "Lobby Rush (Otelcim)",
@@ -71,7 +71,11 @@ const DICT = {
     "support.q4.q": "How do I report a bug or performance issue in Lobby Rush?",
     "support.q4.a": "Please send your device model, OS version, and a short description of the issue via our contact form or email iletisim@yanmazstudio.com so we can reproduce and fix it in the next patch.",
     "support.q5.q": "How do I permanently delete my account and personal data?",
-    "support.q5.a": "Send an email to iletisim@yanmazstudio.com with the subject 'Data Deletion Request', specifying the app name (SpeakTrek Learn or Lobby Rush) and your registered email address. All server-side records are permanently deleted within 14 business days.",
+    "support.q5.a": "Send an email to iletisim@yanmazstudio.com with the subject 'Data Deletion Request', specifying the app name (SpeakTrek Learn, Lobby Rush or Finansım) and your registered email address. All server-side records are permanently deleted within 14 business days.",
+    "support.q6.q": "Where does Finansım keep my records?",
+    "support.q6.a": "If you use it without an account, your records stay on your device. If you sign in with Google and turn on backup, a copy is kept on our server so you can sync your devices. Anything you share in the Home area is also on the server.",
+    "support.q7.q": "Does Finansım connect to my bank?",
+    "support.q7.a": "No. You enter the records yourself. Finansım does not connect to your bank account and never asks for a card number or bank password.",
     "support.ctaTitle": "Still need assistance?",
     "support.ctaDesc": "Reach our studio team directly and we will get back to you within 24–48 hours.",
     "support.ctaBtn": "Open Contact Form",
@@ -156,7 +160,7 @@ const DICT = {
     "contact.success.newBtn": "Yeni Mesaj Gönder",
     "support.kicker": "YARDIM MERKEZİ",
     "support.title": "Uygulama Desteği ve Sıkça Sorulan Sorular",
-    "support.subtitle": "SpeakTrek Learn ve Lobby Rush (Otelcim) hakkında hızlı yanıtlar bulun, hesap verilerinizi yönetin veya teknik sorun bildirin.",
+    "support.subtitle": "SpeakTrek Learn, Lobby Rush (Otelcim) ve Finansım hakkında hızlı yanıtlar bulun, hesap verilerinizi yönetin veya teknik sorun bildirin.",
     "support.fAll": "Tüm Ürünler",
     "support.fSpeaktrek": "SpeakTrek Learn",
     "support.fLobby": "Lobby Rush (Otelcim)",
@@ -170,7 +174,11 @@ const DICT = {
     "support.q4.q": "Lobby Rush'ta bir hatayı veya performans sorununu nasıl bildirebilirim?",
     "support.q4.a": "Cihaz modelinizi, işletim sistemi sürümünüzü ve sorunun kısa açıklamasını iletişim formumuz üzerinden veya iletisim@yanmazstudio.com adresine iletebilirsiniz.",
     "support.q5.q": "Hesabımı ve kişisel verilerimi kalıcı olarak nasıl silebilirim?",
-    "support.q5.a": "iletisim@yanmazstudio.com adresine 'Veri Silme Talebi' konu başlığıyla uygulama adını (SpeakTrek Learn veya Lobby Rush) ve kayıtlı e-posta adresinizi göndermeniz yeterlidir. Sunucudaki tüm kayıtlar 14 iş günü içinde kalıcı olarak silinir.",
+    "support.q5.a": "iletisim@yanmazstudio.com adresine 'Veri Silme Talebi' konu başlığıyla uygulama adını (SpeakTrek Learn, Lobby Rush veya Finansım) ve kayıtlı e-posta adresinizi göndermeniz yeterlidir. Sunucudaki tüm kayıtlar 14 iş günü içinde kalıcı olarak silinir.",
+    "support.q6.q": "Finansım kayıtlarımı nerede saklar?",
+    "support.q6.a": "Hesap açmadan kullanırsanız kayıtlarınız cihazınızda kalır. Google ile giriş yapıp yedeklemeyi açarsanız, cihazlarınız arasında eşitlemek için bir kopyası sunucumuzda tutulur. Ev alanında paylaştıklarınız da sunucudadır.",
+    "support.q7.q": "Finansım banka hesabıma bağlanır mı?",
+    "support.q7.a": "Hayır. Kayıtları siz girersiniz. Finansım banka hesabınıza bağlanmaz, kart numarası veya banka şifresi istemez.",
     "support.ctaTitle": "Hâlâ yardıma mı ihtiyacınız var?",
     "support.ctaDesc": "Stüdyo ekibimize doğrudan ulaşın, 24–48 saat içinde dönüş yapalım.",
     "support.ctaBtn": "İletişim Formunu Aç",
@@ -220,6 +228,12 @@ export function applyLanguage(lang) {
     const ek = window.YS_EK_SOZLUK && window.YS_EK_SOZLUK[activeLang];
     const metin = (ek && ek[key]) || (DICT[activeLang] && DICT[activeLang][key]);
     if (metin) el.setAttribute('placeholder', metin);
+  });
+
+  // Gorsel aciklamalari icin data-i18n-alt
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    const metin = window.YS_EK_SOZLUK?.[activeLang]?.[el.getAttribute('data-i18n-alt')];
+    if (metin) el.setAttribute('alt', metin);
   });
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Help Center &amp; App Support — Yanmaz Studio</title>
-  <meta name="description" content="Official Help Center and technical support for SpeakTrek Learn and Lobby Rush (Otelcim) by Yanmaz Studio." />
+  <meta name="description" content="Official Help Center and technical support for SpeakTrek Learn, Lobby Rush (Otelcim) and Finansım by Yanmaz Studio." />
 
   <script>
     // Tema: kayitli secim yoksa acik tema (sayfa cizilmeden once)
@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/style.css" />
   <link rel="stylesheet" href="./assets/css/legal-tema.css" />
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
@@ -30,14 +30,14 @@
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="Yanmaz Studio Home">
         <span class="brand-badge" aria-hidden="true"></span>
-        <span class="brand-text">YANMAZ STUDIO</span>
+        <span class="brand-text">Yanmaz Studio</span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="index.html#products" data-i18n="nav.products">Products</a>
-        <a href="index.html#approach" data-i18n="nav.approach">Approach</a>
+        <a href="index.html#urunler" data-i18n="nav.products">Products</a>
+        <a href="index.html#yaklasim" data-i18n="nav.approach">Approach</a>
         <a href="support.html" class="active" data-i18n="nav.support">Support</a>
-        <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
+        <a href="index.html#iletisim" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -66,13 +66,14 @@
         <span class="section-kicker" data-i18n="support.kicker">HELP CENTER</span>
         <h1 data-i18n="support.title">App Support &amp; Frequently Asked Questions</h1>
         <p class="subpage-lead" data-i18n="support.subtitle">
-          Find quick answers for SpeakTrek Learn and Lobby Rush (Otelcim), manage account data, or report a technical issue.
+          Find quick answers for SpeakTrek Learn, Lobby Rush (Otelcim) and Finansım, manage account data, or report a technical issue.
         </p>
 
         <div class="filter-bar" id="faqFilters" role="tablist">
           <button type="button" class="filter-btn active" data-filter="all" data-i18n="support.fAll">All Products</button>
           <button type="button" class="filter-btn" data-filter="speaktrek" data-i18n="support.fSpeaktrek">SpeakTrek Learn</button>
           <button type="button" class="filter-btn" data-filter="lobby-rush" data-i18n="support.fLobby">Lobby Rush (Otelcim)</button>
+          <button type="button" class="filter-btn" data-filter="finansim">Finansım</button>
           <button type="button" class="filter-btn" data-filter="account" data-i18n="support.fAccount">Account &amp; Data</button>
         </div>
       </div>
@@ -122,14 +123,36 @@
           </div>
         </details>
 
+        <details class="faq-item" data-cat="finansim">
+          <summary>
+            <span class="faq-badge">Finansım</span>
+            <span class="faq-q" data-i18n="support.q6.q">Where does Finansım keep my records?</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-a" data-i18n="support.q6.a">
+            If you use it without an account, your records stay on your device. If you sign in with Google and turn on backup, a copy is kept on our server so you can sync your devices. Anything you share in the Home area is also on the server.
+          </div>
+        </details>
+
+        <details class="faq-item" data-cat="finansim">
+          <summary>
+            <span class="faq-badge">Finansım</span>
+            <span class="faq-q" data-i18n="support.q7.q">Does Finansım connect to my bank?</span>
+            <span class="faq-icon">+</span>
+          </summary>
+          <div class="faq-a" data-i18n="support.q7.a">
+            No. You enter the records yourself. Finansım does not connect to your bank account and never asks for a card number or bank password.
+          </div>
+        </details>
+
         <details class="faq-item" data-cat="account">
           <summary>
-            <span class="faq-badge">Account &amp; Privacy</span>
+            <span class="faq-badge" data-i18n="support.fAccount">Account &amp; Data</span>
             <span class="faq-q" data-i18n="support.q5.q">How do I permanently delete my account and personal data?</span>
             <span class="faq-icon">+</span>
           </summary>
           <div class="faq-a" data-i18n="support.q5.a">
-            Send an email to iletisim@yanmazstudio.com with the subject 'Data Deletion Request', specifying the app name (SpeakTrek Learn or Lobby Rush) and your registered email address. All server-side records are permanently deleted within 14 business days.
+            Send an email to iletisim@yanmazstudio.com with the subject 'Data Deletion Request', specifying the app name (SpeakTrek Learn, Lobby Rush or Finansım) and your registered email address. All server-side records are permanently deleted within 14 business days.
           </div>
         </details>
       </div>
@@ -139,7 +162,7 @@
           <h3 data-i18n="support.ctaTitle">Still need assistance?</h3>
           <p data-i18n="support.ctaDesc">Reach our studio team directly and we will get back to you within 24–48 hours.</p>
         </div>
-        <a href="index.html#contact" class="btn btn-primary" data-i18n="support.ctaBtn">Open Contact Form</a>
+        <a href="index.html#iletisim" class="btn btn-primary" data-i18n="support.ctaBtn">Open Contact Form</a>
       </div>
     </div>
   </main>
