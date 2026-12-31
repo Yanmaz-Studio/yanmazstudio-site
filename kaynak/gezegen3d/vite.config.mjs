@@ -6,5 +6,5 @@ export default {
   root: burasi,
   logLevel: 'warn',
   publicDir: false,
-  build: { outDir: resolve(burasi, '../../assets/js'), emptyOutDir: false, target: 'es2022', lib: { entry: resolve(burasi, 'gezegen.js'), formats: ['es'], fileName: () => 'gezegen3d.js' } },
+  build: { outDir: resolve(burasi, '../../assets/js'), emptyOutDir: false, target: 'es2022', minify: true, rolldownOptions: { output: { minify: true } }, lib: { entry: resolve(burasi, 'gezegen.js'), formats: ['es'], fileName: () => 'gezegen3d.js' } },
 };
