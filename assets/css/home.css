@@ -68,27 +68,15 @@ h1, h2, h3 { font-family: var(--serif); text-wrap: balance; }
 .dugmeler { display: flex; flex-wrap: wrap; gap: 14px; }
 .gok { position: absolute; inset: 0; }
 .dunya { position: absolute; left: 73%; top: 50%; }
-.gezegen { position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); left: calc(var(--r) * -1); top: 0; border-radius: 50%; will-change: transform; animation: don 80s linear infinite;
-  background: radial-gradient(circle closest-side, #2f9e44 0, #4cc94f 93%, #fff3d0 93.2% 94.2%, #6a6296 94.4%); }
-.gezegen img { position: absolute; left: 50%; top: 50%; max-width: none; }
-.gezegen .sus { width: calc(var(--r) * .18); transform: translate(-50%, -50%) rotate(var(--aci)) translateY(calc(var(--r) * -1.06)); }
-.gezegen .bina { width: calc(var(--r) * .38); transform: translate(-50%, -50%) rotate(var(--aci)) translateY(calc(var(--r) * -1.15)); }
-@keyframes don { to { rotate: -360deg; } }
-.yolcu { position: absolute; left: 0; top: 0; animation: zipla .36s ease-in-out infinite alternate; }
-.yolcu img { position: absolute; max-width: none; }
-.minibus { width: calc(var(--r) * .36); left: calc(var(--r) * -.18); top: calc(var(--r) * -.21); }
-.trek { width: calc(var(--r) * .34); left: calc(var(--r) * -.17); top: calc(var(--r) * -.475); }
-@keyframes zipla { to { translate: 0 -3px; } }
-.bulut { position: absolute; width: 170px; }
-.b1 { left: 47%; top: 13%; } .b2 { left: 88%; top: 22%; width: 210px; } .b3 { left: 38%; top: 66%; width: 120px; }
-/* 3D gezegen (kaynak/gezegen3d): hazir olunca iki boyutlu halin yerine yumusakca gecer; tema degisince gokyuzu de yavasca doner */
-.sahne3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; pointer-events: none; }
-.gok { transition: opacity .9s; }
-.uc-boyut .sahne3d { opacity: 1; }
-.uc-boyut .gok { opacity: 0; }
-.uc-boyut .gok * { animation: none; }
+/* Gezegenin yeri ve capi; 3D sahne (kaynak/gezegen3d) de buradan okur.
+   ::before, 3D hazir olana kadar gorunen acilis resmi: ayni sahnenin ilk karesi */
+.gezegen { position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); left: calc(var(--r) * -1); top: 0; }
+.gezegen::before { content: ''; position: absolute; left: calc(var(--r) * -.3); top: calc(var(--r) * -1.8); width: calc(var(--r) * 3.4); height: calc(var(--r) * 3.9); background: url(../img/gezegen/acilis-gunduz.avif) 0 0 / 100% 100% no-repeat; }
+[data-theme="dark"] .gezegen::before { background-image: url(../img/gezegen/acilis-gece.avif); }
+.uc-boyut .gezegen::before { visibility: hidden; }
+.sahne3d { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+.uc-boyut .sahne3d { visibility: visible; }
 .uc-boyut .giris-metin { transition: color 1.2s; }
-.dur * { animation-play-state: paused !important; }
 
 /* 2. Urunler */
 .urun { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(32px, 6vw, 96px); padding: clamp(72px, 8vw, 120px) var(--kenar); }
@@ -199,7 +187,6 @@ a.sosyal-btn:hover { background: #fff; color: #0b1a3a; }
 [data-theme="dark"] .urun-lobby { --vurgu: #ffb08f; }
 [data-theme="dark"] .urun-finans { --zemin: #0a2f74; }
 [data-theme="dark"] .giris .dugme-ana, [data-theme="dark"] .yeniler .dugme-ana { background: #005eff; box-shadow: 0 4px 0 #003a9e; }
-[data-theme="dark"] .gok { filter: brightness(.82) saturate(.9); }
 [data-theme="dark"] .zemin { opacity: .35; }
 
 @media (min-width: 901px) and (max-width: 1340px) {
@@ -221,6 +208,8 @@ a.sosyal-btn:hover { background: #fff; color: #0b1a3a; }
   .giris { --r: clamp(250px, 72vw, 420px); display: block; min-height: 0; padding: 104px var(--kenar) calc(var(--r) * 1.46); }
   .giris-metin p { font-size: 18px; margin: 16px 0 24px; }
   .dunya { left: 50%; top: auto; bottom: calc(var(--r) * .72); }
+  .gezegen::before { left: calc(var(--r) * -.15); width: calc(var(--r) * 2.3); height: calc(var(--r) * 2.6); background-image: url(../img/gezegen/acilis-gunduz-dar.avif); }
+  [data-theme="dark"] .gezegen::before { background-image: url(../img/gezegen/acilis-gece-dar.avif); }
   .b1 { left: 72%; top: auto; bottom: calc(var(--r) * 1.12); width: 110px; } .b2 { left: -8%; top: auto; bottom: calc(var(--r) * .98); width: 130px; } .b3 { display: none; }
   .urun, .yeniler, .yaklasim, .iletisim { grid-template-columns: minmax(0, 1fr); }
   .urun:nth-of-type(even) .urun-yazi { order: 0; }

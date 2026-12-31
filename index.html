@@ -16,8 +16,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Yazi tipi gelene kadar sayfa beklemesin -->
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="./assets/css/home.css" />
+  <link rel="preload" as="image" href="assets/img/gezegen/trek.webp" crossorigin />
+  <link rel="modulepreload" href="./assets/js/gezegen3d.js" />
   <script>
     // Tema: kayitli secim yoksa acik tema (sayfa cizilmeden once)
     (function() {
@@ -25,6 +28,11 @@
       try { t = localStorage.getItem('ys_theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = 'light';
       document.documentElement.setAttribute('data-theme', t);
+      // Giristeki gezegenin acilis resmi hemen insin (home.css'teki .gezegen::before ile ayni dosya)
+      var r = document.createElement('link');
+      r.rel = 'preload'; r.as = 'image'; r.fetchPriority = 'high';
+      r.href = 'assets/img/gezegen/acilis-' + (t === 'dark' ? 'gece' : 'gunduz') + (matchMedia('(max-width: 900px)').matches ? '-dar' : '') + '.avif';
+      document.head.appendChild(r);
     })();
   </script>
 </head>
@@ -56,10 +64,8 @@
     <!-- 1. Giris: studyonun gezegeni. Semboller Lobby Rush'tan, Trek SpeakTrek'ten -->
     <section class="giris" id="giris">
       <div class="gok" aria-hidden="true">
-        <img class="bulut b1" src="assets/img/gezegen/bulut.webp" alt="" /><img class="bulut b2" src="assets/img/gezegen/bulut.webp" alt="" /><img class="bulut b3" src="assets/img/gezegen/bulut.webp" alt="" />
         <div class="dunya">
-          <div class="gezegen" id="gezegen"></div>
-          <div class="yolcu"><img class="trek" src="assets/img/gezegen/trek.webp" alt="" /><img class="minibus" src="assets/img/gezegen/minibus.webp" alt="" /></div>
+          <div class="gezegen"></div>
         </div>
       </div>
       <div class="giris-metin">
