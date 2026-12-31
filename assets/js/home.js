@@ -40,6 +40,11 @@ if (gezegen) {
     koy('palmiye', a + 45, 'sus');
     koy('cicek', a + 56, 'sus');
   }
+  // 3D hali sayfa acildiktan sonra arkadan gelir; veri tasarrufu aciksa ya da WebGL yoksa bu iki boyutlu hal kalir
+  const ucBoyut = () => import('./gezegen3d.js').then((m) => m.baslat(document.getElementById('giris'))).then((d) => { window.YS_GEZEGEN = d; }).catch(() => {});
+  if (!navigator.connection?.saveData) {
+    if (document.readyState === 'complete') ucBoyut(); else addEventListener('load', ucBoyut, { once: true });
+  }
   // Ekranda degilken donmesin
   const giris = document.getElementById('giris');
   new IntersectionObserver(([g]) => giris.classList.toggle('dur', !g.isIntersecting)).observe(giris);

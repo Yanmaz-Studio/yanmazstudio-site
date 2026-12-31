@@ -81,6 +81,13 @@ h1, h2, h3 { font-family: var(--serif); text-wrap: balance; }
 @keyframes zipla { to { translate: 0 -3px; } }
 .bulut { position: absolute; width: 170px; }
 .b1 { left: 47%; top: 13%; } .b2 { left: 88%; top: 22%; width: 210px; } .b3 { left: 38%; top: 66%; width: 120px; }
+/* 3D gezegen (kaynak/gezegen3d): hazir olunca iki boyutlu halin yerine yumusakca gecer; tema degisince gokyuzu de yavasca doner */
+.sahne3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; pointer-events: none; }
+.gok { transition: opacity .9s; }
+.uc-boyut .sahne3d { opacity: 1; }
+.uc-boyut .gok { opacity: 0; }
+.uc-boyut .gok * { animation: none; }
+.uc-boyut .giris-metin { transition: color 1.2s; }
 .dur * { animation-play-state: paused !important; }
 
 /* 2. Urunler */
